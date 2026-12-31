@@ -1,15 +1,17 @@
 (() => {
-  // ===== 0. 第1幕（上品な和風年賀状）→ 第2幕（4大LLMハイブリッドAIスロップ）転換制御 =====
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // ===== 0. 第1幕（上品な和風年賀状）→ 第2幕 転換制御 =====
   const wafuIntro = document.getElementById("wafu-intro");
   const openNengajoBtn = document.getElementById("open-nengajo-btn");
   const slopTransition = document.getElementById("slop-transition");
   const transStatus = document.getElementById("trans-status");
   const transFill = document.getElementById("trans-fill");
-  const transSub = document.getElementById("trans-sub");
   const replayIntroBtn = document.getElementById("replay-intro-btn");
   let isSlopRevealed = false;
+  let observersReady = false;
 
-  // ===== 1. パーティクル・紙吹雪・絵文字スロップCanvas =====
+  // ===== 1. パーティクル・紙吹雪・絵文字Canvas =====
   const canvas = document.getElementById("slop-canvas");
   const ctx = canvas.getContext("2d");
   let W = (canvas.width = window.innerWidth);
@@ -20,14 +22,15 @@
     H = canvas.height = window.innerHeight;
   });
 
-  const SLOP_EMOJIS = ["✨", "🚀", "🐑", "🌸", "🌅", "🎍", "💎", "🔥", "🎉", "🌟", "🍱"];
-  const COLORS = ["#c084fc", "#38bdf8", "#f472b6", "#fbbf24", "#34d399", "#ffffff"];
+  const SLOP_EMOJIS = ["✨", "🚀", "🐑", "🌸", "🌅", "🎍", "💎", "🎉", "🌟", "🍱", "✳"];
+  const COLORS = ["#c084fc", "#38bdf8", "#d97757", "#10a37f", "#4d6bfe", "#fbbf24"];
 
   const particles = [];
   const ambientSakura = [];
 
-  function initAmbient(count = 26) {
+  function initAmbient(count = 22) {
     ambientSakura.length = 0;
+    if (reduceMotion) return;
     for (let i = 0; i < count; i++) {
       ambientSakura.push({
         x: Math.random() * W,
@@ -36,19 +39,20 @@
         vy: 0.5 + Math.random() * 1.1,
         size: 12 + Math.random() * 14,
         emoji: Math.random() > 0.35 ? "🌸" : SLOP_EMOJIS[Math.floor(Math.random() * SLOP_EMOJIS.length)],
-        alpha: 0.25 + Math.random() * 0.45,
+        alpha: 0.22 + Math.random() * 0.4,
         rot: Math.random() * Math.PI * 2,
         vrot: (Math.random() - 0.5) * 0.03,
       });
     }
   }
-  initAmbient(26);
+  initAmbient(22);
 
-  function spawnBurst(x, y, count = 42, includeEmoji = true) {
+  function spawnBurst(x, y, count = 42) {
+    if (reduceMotion) return;
     for (let i = 0; i < count; i++) {
       const angle = Math.random() * Math.PI * 2;
       const speed = 2.5 + Math.random() * 9.5;
-      const isEmoji = includeEmoji && Math.random() < 0.28;
+      const isEmoji = Math.random() < 0.28;
       particles.push({
         x,
         y,
@@ -72,7 +76,7 @@
       setTimeout(() => {
         const rx = W * (0.15 + Math.random() * 0.7);
         const ry = H * (0.15 + Math.random() * 0.45);
-        spawnBurst(rx, ry, 52, true);
+        spawnBurst(rx, ry, 50);
       }, i * 240);
     }
   }
@@ -80,26 +84,28 @@
   function animateCanvas() {
     ctx.clearRect(0, 0, W, H);
 
-    for (const s of ambientSakura) {
-      s.x += s.vx;
-      s.y += s.vy;
-      s.rot += s.vrot;
-      if (s.y > H + 30) {
-        s.y = -30;
-        s.x = Math.random() * W;
-      }
-      if (s.x > W + 30) s.x = -30;
-      if (s.x < -30) s.x = W + 30;
+    if (isSlopRevealed) {
+      for (const s of ambientSakura) {
+        s.x += s.vx;
+        s.y += s.vy;
+        s.rot += s.vrot;
+        if (s.y > H + 30) {
+          s.y = -30;
+          s.x = Math.random() * W;
+        }
+        if (s.x > W + 30) s.x = -30;
+        if (s.x < -30) s.x = W + 30;
 
-      ctx.save();
-      ctx.globalAlpha = s.alpha;
-      ctx.translate(s.x, s.y);
-      ctx.rotate(s.rot);
-      ctx.font = `${s.size}px sans-serif`;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText(s.emoji, 0, 0);
-      ctx.restore();
+        ctx.save();
+        ctx.globalAlpha = s.alpha;
+        ctx.translate(s.x, s.y);
+        ctx.rotate(s.rot);
+        ctx.font = `${s.size}px sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(s.emoji, 0, 0);
+        ctx.restore();
+      }
     }
 
     for (let i = particles.length - 1; i >= 0; i--) {
@@ -138,53 +144,207 @@
   }
   animateCanvas();
 
-  // ===== 2. トースト通知 =====
+  // ===== 2. トースト通知（自動のみ） =====
   const toastEl = document.getElementById("toast");
   let toastTimer = null;
   function showToast(msg) {
+    if (!isSlopRevealed) return;
     toastEl.textContent = msg;
     toastEl.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 3400);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2800);
   }
 
-  // ===== 3. 第1幕 → 第2幕 転換 =====
+  // ===== 3. ✳ 考え中の動詞ローテーション =====
+  const THINKING_VERBS = [
+    "羊を数えています…",
+    "お餅をこねています…",
+    "縁起を担いでいます…",
+    "初日の出を待っています…",
+    "おみくじを引いています…",
+    "お雑煮を温めています…",
+    "門松を立てています…",
+    "めでたさを最適化中…",
+  ];
+  const thinkingVerbEl = document.getElementById("thinking-verb");
+  let verbIndex = 0;
+  setInterval(() => {
+    if (!isSlopRevealed || !thinkingVerbEl) return;
+    verbIndex = (verbIndex + 1) % THINKING_VERBS.length;
+    thinkingVerbEl.textContent = THINKING_VERBS[verbIndex];
+  }, 1900);
+
+  // ===== 4. 自動で喋るチャット風ウィジェット =====
+  const CHAT_LINES = [
+    "🐑 あけおめ！",
+    "✨ 今年もよろしく！",
+    "🍡 お餅は何個いく？",
+    "📈 運気、上がってます",
+    "🍻 また遊ぼうね",
+    "✳ 余白も大事。",
+  ];
+  const chatBubble = document.getElementById("chat-bubble");
+  let chatIndex = 0;
+  function cycleChat() {
+    if (!isSlopRevealed || !chatBubble) return;
+    chatBubble.textContent = CHAT_LINES[chatIndex % CHAT_LINES.length];
+    chatIndex++;
+    chatBubble.classList.add("show");
+    setTimeout(() => chatBubble.classList.remove("show"), 3400);
+  }
+  setInterval(cycleChat, 6500);
+
+  // ===== 5. スクロールリビール＆各種自動アニメ =====
+  function formatNumber(n, decimals, sep) {
+    const fixed = n.toFixed(decimals);
+    if (!sep) return fixed;
+    const [i, d] = fixed.split(".");
+    const withSep = i.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return d ? `${withSep}.${d}` : withSep;
+  }
+
+  function runCountUp(el) {
+    if (el.dataset.counted) return;
+    el.dataset.counted = "1";
+    const to = parseFloat(el.dataset.to || "0");
+    const decimals = parseInt(el.dataset.decimals || "0", 10);
+    const sep = el.dataset.sep === "1";
+    if (reduceMotion) {
+      el.textContent = formatNumber(to, decimals, sep);
+      return;
+    }
+    const duration = 1600;
+    const start = performance.now();
+    function step(now) {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = formatNumber(to * eased, decimals, sep);
+      if (t < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  function typeThinkLog(card) {
+    const lines = card.querySelectorAll(".think-line");
+    let li = 0;
+    function typeLine() {
+      if (li >= lines.length) return;
+      const line = lines[li];
+      const text = line.dataset.text || "";
+      line.classList.add("typing");
+      let ci = 0;
+      const timer = setInterval(() => {
+        ci++;
+        line.textContent = text.slice(0, ci);
+        if (ci >= text.length) {
+          clearInterval(timer);
+          line.classList.remove("typing");
+          li++;
+          setTimeout(typeLine, 260);
+        }
+      }, reduceMotion ? 1 : 38);
+    }
+    typeLine();
+  }
+
+  function checkTodos(card) {
+    card.querySelectorAll(".todo-list li").forEach((li, i) => {
+      setTimeout(() => li.classList.add("checked"), 500 + i * 520);
+    });
+  }
+
+  function playAnim(el) {
+    if (el.dataset.played) return;
+    el.dataset.played = "1";
+    el.classList.add("played");
+    const kind = el.dataset.anim;
+    if (kind === "think") typeThinkLog(el);
+    if (kind === "todo") checkTodos(el);
+  }
+
+  const TOAST_AT = {
+    osechi: "🍱 気持ちだけおせちが届きました",
+    finale: "🎊 2027年もよろしくね！",
+  };
+
+  function setupObservers() {
+    if (observersReady) return;
+    observersReady = true;
+
+    // 同じ親の中で順番に遅延を付ける
+    const groups = new Map();
+    document.querySelectorAll("[data-reveal]").forEach((el) => {
+      const parent = el.parentElement;
+      const idx = groups.get(parent) || 0;
+      el.style.setProperty("--d", `${Math.min(idx, 6) * 0.08}s`);
+      groups.set(parent, idx + 1);
+    });
+
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const el = entry.target;
+          el.classList.add("in");
+          el.querySelectorAll(".count-up").forEach((c) => setTimeout(() => runCountUp(c), 250));
+          if (el.dataset.anim) setTimeout(() => playAnim(el), 300);
+          revealObserver.unobserve(el);
+        }
+      },
+      { threshold: 0.18, rootMargin: "0px 0px -6% 0px" }
+    );
+    document.querySelectorAll("[data-reveal]").forEach((el) => revealObserver.observe(el));
+
+    const firedSections = new Set();
+    const autoFireworkObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const key = entry.target.dataset.autoFirework;
+          if (entry.isIntersecting && key && !firedSections.has(key)) {
+            firedSections.add(key);
+            launchFireworksSalvo(key === "finale" ? 7 : 2);
+            if (TOAST_AT[key]) showToast(TOAST_AT[key]);
+          }
+        }
+      },
+      { threshold: 0.35 }
+    );
+    document.querySelectorAll("[data-auto-firework]").forEach((el) => autoFireworkObserver.observe(el));
+  }
+
+  // ===== 6. 第1幕 → 第2幕 転換 =====
+  let isRevealing = false;
   function revealSlopExperience() {
-    if (isSlopRevealed) return;
-    isSlopRevealed = true;
+    if (isSlopRevealed || isRevealing) return;
+    isRevealing = true;
 
     wafuIntro.classList.add("glitching");
 
     setTimeout(() => {
       slopTransition.classList.remove("hidden");
-      transFill.style.width = "35%";
-      transStatus.textContent = "⚠️ 従来の地味な和風挨拶を検出しました…";
-      transSub.textContent = "2027年の干支を厳密に検算中 (2027 mod 12 = 11)...";
-    }, 320);
-
-    setTimeout(() => {
-      transFill.style.width = "82%";
-      transStatus.textContent = "🚀 最先端AIスロップ最適化を強制適用中...";
-      transSub.textContent = "過剰追従・両論併記・紫グラデ・冬桜をフル注入中...";
-    }, 760);
+      transFill.style.width = "45%";
+      transStatus.textContent = "デザインを2027年仕様へ最適化中…";
+    }, 280);
 
     setTimeout(() => {
       transFill.style.width = "100%";
-      transStatus.textContent = "✨ アップグレード完了！2027年を再定義します！";
-    }, 1150);
+      transStatus.textContent = "✨ HAPPY NEW YEAR 2027!";
+    }, 760);
 
     setTimeout(() => {
+      isSlopRevealed = true;
+      isRevealing = false;
       wafuIntro.classList.remove("glitching");
       wafuIntro.classList.add("hidden");
       slopTransition.classList.add("hidden");
       document.body.classList.remove("intro-active");
       window.scrollTo({ top: 0, behavior: "instant" });
-
-      document.title = "✨ 2027年 あけましておめでとう！ 🚀 | AkeomeAI 2027™";
-
+      document.title = "✨ あけましておめでとう！2027 🐑";
+      setupObservers();
       launchFireworksSalvo(5);
-      showToast("🚀 真面目な年賀状を 2027年最新AIスロップ へ自動変換しました！✨");
-    }, 1480);
+      updateScrollFx();
+      setTimeout(cycleChat, 2600);
+    }, 1050);
   }
 
   if (openNengajoBtn) {
@@ -195,6 +355,8 @@
     replayIntroBtn.addEventListener("click", () => {
       isSlopRevealed = false;
       transFill.style.width = "0%";
+      toastEl.classList.remove("show");
+      if (chatBubble) chatBubble.classList.remove("show");
       wafuIntro.classList.remove("hidden", "glitching");
       document.body.classList.add("intro-active");
       document.body.classList.remove("slop-200");
@@ -203,166 +365,101 @@
     });
   }
 
-  // ===== 4. 2027年カウントダウン（JST: 2027-01-01T00:00:00+09:00） =====
+  // ===== 7. カウントダウン → 年明け後は稼働時間 =====
   const targetTime = new Date("2027-01-01T00:00:00+09:00").getTime();
   const cdDays = document.getElementById("cd-days");
   const cdHours = document.getElementById("cd-hours");
   const cdMins = document.getElementById("cd-mins");
   const cdSecs = document.getElementById("cd-secs");
   const statusText = document.getElementById("countdown-status-text");
+  const modeLabel = document.getElementById("countdown-mode-label");
   const celebrationBanner = document.getElementById("celebration-banner");
-
   let hasCelebratedNewYear = false;
 
-  function pad(n) {
-    return String(Math.max(0, Math.floor(n))).padStart(2, "0");
+  const pad = (n) => String(Math.max(0, Math.floor(n))).padStart(2, "0");
+
+  function setClock(ms) {
+    cdDays.textContent = pad(ms / 86400000);
+    cdHours.textContent = pad((ms / 3600000) % 24);
+    cdMins.textContent = pad((ms / 60000) % 60);
+    cdSecs.textContent = pad((ms / 1000) % 60);
   }
 
   function updateCountdown() {
-    const now = Date.now();
-    const diff = targetTime - now;
-
+    const diff = targetTime - Date.now();
     if (diff <= 0) {
-      cdDays.textContent = "00";
-      cdHours.textContent = "00";
-      cdMins.textContent = "00";
-      cdSecs.textContent = "00";
-      statusText.textContent = "🎉 2027年（未年）正式ローンチ完了！";
+      setClock(-diff);
+      modeLabel.textContent = "UPTIME // 2027";
+      statusText.textContent = "● LIVE since 01-01 00:00";
       celebrationBanner.classList.remove("hidden");
       if (!hasCelebratedNewYear && isSlopRevealed) {
         hasCelebratedNewYear = true;
-        launchFireworksSalvo(6);
-        showToast("🎊 明けましておめでとうございます！2027年が開幕しました！🚀✨");
+        if (-diff < 10 * 60 * 1000) {
+          launchFireworksSalvo(8);
+          showToast("🎊 あけましておめでとう！2027！🐑✨");
+        }
       }
       return;
     }
-
-    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-    const mins = Math.floor((diff / (1000 * 60)) % 60);
-    const secs = Math.floor((diff / 1000) % 60);
-
-    cdDays.textContent = pad(days);
-    cdHours.textContent = pad(hours);
-    cdMins.textContent = pad(mins);
-    cdSecs.textContent = pad(secs);
+    setClock(diff);
   }
   updateCountdown();
   setInterval(updateCountdown, 1000);
 
-  // ===== 5. スクロール連動の自動演出（クリック不要で勝手に盛り上がる！） =====
+  // ===== 8. スクロール連動：進捗バー・SLOPメーター・ロードマップ =====
   const scrollMeter = document.getElementById("scroll-slop-meter");
-  let lastAmbientTier = 0;
+  const statusSlop = document.getElementById("status-slop");
+  const progressFill = document.getElementById("scroll-progress-fill");
+  const roadmapFill = document.getElementById("roadmap-fill");
+  const roadmapSection = document.querySelector('[data-anim="roadmap"]');
+  let lastTier = 0;
+  let ticking = false;
+  const tierToasts = new Set();
+
+  function updateScrollFx() {
+    ticking = false;
+    if (!isSlopRevealed) return;
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+    const pct = Math.round(100 + ratio * 899);
+    const label = pct >= 990 ? "999%" : `${pct}%`;
+    if (scrollMeter) scrollMeter.textContent = label;
+    if (statusSlop) statusSlop.textContent = label;
+    if (progressFill) progressFill.style.width = `${ratio * 100}%`;
+
+    if (roadmapSection && roadmapFill) {
+      const r = roadmapSection.getBoundingClientRect();
+      const local = (window.innerHeight * 0.85 - r.top) / (r.height * 0.9);
+      roadmapFill.style.width = `${Math.min(1, Math.max(0, local)) * 100}%`;
+    }
+
+    if (ratio > 0.5) {
+      document.body.classList.add("slop-200");
+      if (lastTier !== 1) {
+        lastTier = 1;
+        initAmbient(44);
+        if (!tierToasts.has(1)) {
+          tierToasts.add(1);
+          showToast("⚡ SLOP濃度が 500% を超えました");
+        }
+      }
+    } else {
+      document.body.classList.remove("slop-200");
+      if (lastTier !== 0) {
+        lastTier = 0;
+        initAmbient(22);
+      }
+    }
+  }
 
   window.addEventListener(
     "scroll",
     () => {
-      if (!isSlopRevealed) return;
-      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      const ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
-      const pct = Math.round(100 + ratio * 899); // 100% -> 999%
-      if (scrollMeter) {
-        scrollMeter.textContent = pct >= 990 ? "999% MAX" : `${pct}%`;
-      }
-
-      if (ratio > 0.55) {
-        document.body.classList.add("slop-200");
-        if (lastAmbientTier !== 1) {
-          lastAmbientTier = 1;
-          initAmbient(52);
-        }
-      } else {
-        document.body.classList.remove("slop-200");
-        if (lastAmbientTier !== 0) {
-          lastAmbientTier = 0;
-          initAmbient(26);
-        }
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(updateScrollFx);
       }
     },
     { passive: true }
   );
-
-  // 宇宙おせち・フィナーレ到達時に自動で花火を打ち上げ
-  const firedSections = new Set();
-  const autoFireworkObserver = new IntersectionObserver(
-    (entries) => {
-      if (!isSlopRevealed) return;
-      for (const entry of entries) {
-        const key = entry.target.dataset.autoFirework;
-        if (entry.isIntersecting && key && !firedSections.has(key)) {
-          firedSections.add(key);
-          if (key === "finale") {
-            launchFireworksSalvo(6);
-            showToast("🎆 2027年も最高の一年にしよう！読んでくれてありがとう！🐑✨");
-          } else {
-            launchFireworksSalvo(2);
-          }
-        }
-      }
-    },
-    { threshold: 0.35 }
-  );
-
-  document.querySelectorAll("[data-auto-firework]").forEach((el) => {
-    autoFireworkObserver.observe(el);
-  });
-
-  // ===== 6. おまけ：4大AI運勢まとめてリロール =====
-  const FORTUNE_SETS = [
-    {
-      gpt: [
-        "素晴らしい着眼点ですね！あなたの2027年は、単なる1年ではありません。—— 飛躍の年なのです。✨",
-        "ここで重要なのは、単に頑張ることではなく、楽しむことそのものを戦略に組み込む点です。もしよろしければ、次に『2027年・最強の飲み会プラン』も作成しましょうか？😊",
-      ],
-      claude: [
-        "絶対にその通りです！2027年は丁寧な歩みが実を結ぶ一年になるでしょう。",
-        "確かに運勢には不確実性が伴うという見方もあります。一方で、これまでの誠実な積み重ねが豊かな実りをもたらす可能性も高いと言えます。※AIのため初詣には同行できませんが応援しております。",
-      ],
-      ds: [
-        "<think>待てよ、あなたの2027年を検算しよう…よし、大吉で間違いない。</think>",
-        "未年のもふもふ度 > 0、友達と遊ぶ楽しさ → ∞ より、幸福度は正の無限大に発散することが証明された。なお、もし運勢が伸び悩んだ場合はサーバーが混み合っている可能性があります。",
-      ],
-      gemini: [
-        "はい、承知いたしました！あなたの2027年を再定義する次世代の運勢です。🚀",
-        "革新性・持続可能性・お餅の消化力をシームレスに統合することで、前例のないシナジーが解き放たれます。—— 無限の可能性のタペストリーへと飛び込みましょう！🌸💎",
-      ],
-    },
-    {
-      gpt: [
-        "おっしゃる通りです！率直に言って、あなたが今年うまくいく可能性は極めて高いです👏",
-        "2027年の未年は単なる通過点ではありません。—— 自分らしさを最大限に発揮するターニングポイントなのです。もしご希望でしたら、年間スケジュール表に整理することもできますよ！🚀",
-      ],
-      claude: [
-        "2027年の運勢について —— いくつかの観点から誠実に考察します。",
-        "確かに、予測不可能な現代において一年先を見通すことには限界があります。しかしながら、あなたが周囲と築いてきた温かい関係性は、2027年においても確かな支えとなるでしょう。",
-      ],
-      ds: [
-        "数学的帰納法により、あなたの2027年が最高になることが証明されました。",
-        "ちょっと待てよ、さっきの計算で『お餅の美味しさ係数』を掛け忘れていた。再計算すると総合運スコアは 99.97/100 点（誤差 ±0.03）に収束する。矛盾はない。",
-      ],
-      gemini: [
-        "新たな地平が今、あなたの前にシームレスに開かれました。✨",
-        "これまでの常識はもはやレガシーに過ぎません。未年（ひつじ）のもふもふ感とエンパワーメントを最大限にレバレッジすることで、幸福度KPIは前年比10xを軽々と突破するでしょう！💎🔥",
-      ],
-    },
-  ];
-
-  let fortuneSetIdx = 0;
-  const rerollAllBtn = document.getElementById("reroll-all-btn");
-  if (rerollAllBtn) {
-    rerollAllBtn.addEventListener("click", () => {
-      fortuneSetIdx = (fortuneSetIdx + 1) % FORTUNE_SETS.length;
-      const set = FORTUNE_SETS[fortuneSetIdx];
-      document.getElementById("f-gpt-head").textContent = set.gpt[0];
-      document.getElementById("f-gpt-body").textContent = set.gpt[1];
-      document.getElementById("f-claude-head").textContent = set.claude[0];
-      document.getElementById("f-claude-body").textContent = set.claude[1];
-      document.getElementById("f-ds-head").textContent = set.ds[0];
-      document.getElementById("f-ds-body").textContent = set.ds[1];
-      document.getElementById("f-gemini-head").textContent = set.gemini[0];
-      document.getElementById("f-gemini-body").textContent = set.gemini[1];
-      launchFireworksSalvo(2);
-      showToast("🎲 AIの勝手な2027年予測を入れ替えました！✨");
-    });
-  }
 })();
