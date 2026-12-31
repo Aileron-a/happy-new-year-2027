@@ -724,6 +724,319 @@ body.intro-active .slop-app {
   box-shadow: 0 0 24px rgba(245, 158, 11, 0.3);
 }
 
+/* ===== プロンプト返答消し忘れ風バブル ===== */
+.chat-leak-bubble {
+  margin-top: 18px;
+  max-width: 760px;
+  text-align: left;
+  background: rgba(30, 41, 59, 0.85);
+  border: 1px dashed rgba(148, 163, 184, 0.55);
+  border-radius: 14px;
+  padding: 12px 16px;
+  font-size: 0.84rem;
+  color: #cbd5e1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.chat-leak-tag {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #94a3b8;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ===== DeepSeek-R1 思考ログセクション ===== */
+.compact-section {
+  padding: 46px 0;
+}
+
+.ds-container,
+.claude-container,
+.gpt-container {
+  max-width: 880px;
+}
+
+.ds-card {
+  background: #0d1324;
+  border: 1px solid rgba(77, 107, 254, 0.5);
+  border-radius: 18px;
+  padding: 26px 28px;
+  box-shadow: 0 0 40px rgba(77, 107, 254, 0.18);
+}
+
+.ds-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.ds-brand {
+  font-weight: 900;
+  font-size: 1rem;
+  color: #93c5fd;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ds-brand span {
+  font-size: 0.74rem;
+  background: rgba(77, 107, 254, 0.25);
+  border: 1px solid rgba(147, 197, 253, 0.45);
+  padding: 3px 10px;
+  border-radius: 999px;
+  color: #dbeafe;
+}
+
+.ds-btn {
+  background: rgba(77, 107, 254, 0.22);
+  color: #dbeafe;
+  border: 1px solid rgba(147, 197, 253, 0.5);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.ds-btn:hover {
+  background: rgba(77, 107, 254, 0.4);
+}
+
+.ds-think-details {
+  background: rgba(255, 255, 255, 0.03);
+  border-left: 3px solid #4d6bfe;
+  border-radius: 0 12px 12px 0;
+  padding: 14px 18px;
+  margin-bottom: 16px;
+}
+
+.ds-think-details summary {
+  cursor: pointer;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #94a3b8;
+  list-style: none;
+}
+
+.ds-think-body {
+  margin-top: 12px;
+  font-size: 0.87rem;
+  color: #94a3b8;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  line-height: 1.7;
+}
+
+.ds-think-body code {
+  background: rgba(77, 107, 254, 0.2);
+  color: #bfdbfe;
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-family: ui-monospace, Consolas, monospace;
+}
+
+.ds-math {
+  background: rgba(2, 6, 23, 0.75);
+  border: 1px solid rgba(77, 107, 254, 0.35);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.78rem;
+  color: #93c5fd;
+  overflow-x: auto;
+}
+
+.ds-busy-alert {
+  background: rgba(239, 68, 68, 0.16);
+  border: 1px solid rgba(248, 113, 113, 0.6);
+  color: #fecaca;
+  border-radius: 12px;
+  padding: 11px 14px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.ds-answer {
+  font-size: 0.98rem;
+  color: #f1f5f9;
+}
+
+/* ===== Claude 風 突然ベージュ＆テラコッタになるエッセイ ===== */
+.claude-card {
+  background: #faf6f0;
+  color: #2b2621;
+  border: 1px solid #e6dccb;
+  border-radius: 20px;
+  padding: 36px 38px;
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.45);
+  font-family: "Shippori Mincho", "Georgia", serif;
+}
+
+.claude-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: "Inter", sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #c2593a;
+  background: rgba(217, 119, 87, 0.12);
+  border: 1px solid rgba(217, 119, 87, 0.35);
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 16px;
+}
+
+.claude-dot {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.claude-title {
+  font-size: clamp(1.35rem, 3vw, 1.85rem);
+  font-weight: 700;
+  color: #1f1b18;
+  margin-bottom: 16px;
+  line-height: 1.4;
+}
+
+.claude-card p {
+  font-size: 0.98rem;
+  line-height: 1.95;
+  color: #3d352e;
+  margin-bottom: 14px;
+}
+
+.claude-lead strong {
+  color: #b84b2c;
+}
+
+.claude-disclaimer {
+  margin-top: 18px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #f1e9dc;
+  border-left: 3px solid #d97757;
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: 0.83rem;
+  color: #5f5246;
+  line-height: 1.7;
+}
+
+/* ===== ChatGPT 風 過剰追従・比較テーブル・勝手な次提案 ===== */
+.gpt-card {
+  background: #171717;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+.gpt-badge {
+  display: inline-block;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #10b981;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.gpt-header h2 {
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+  font-weight: 800;
+  margin-bottom: 10px;
+  color: #f8fafc;
+}
+
+.gpt-header p {
+  color: #d1d5db;
+  font-size: 0.95rem;
+  margin-bottom: 22px;
+}
+
+.gpt-table-wrap {
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  margin-bottom: 22px;
+}
+
+.gpt-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.gpt-table th,
+.gpt-table td {
+  padding: 13px 16px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.gpt-table th {
+  background: rgba(255, 255, 255, 0.06);
+  color: #e5e7eb;
+  font-weight: 700;
+}
+
+.gpt-table td {
+  color: #d1d5db;
+}
+
+.gpt-table tr:last-child td {
+  border-bottom: none;
+}
+
+.gpt-followup {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 18px;
+}
+
+.gpt-followup-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #e5e7eb;
+  margin-bottom: 12px;
+}
+
+.gpt-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.gpt-chip {
+  background: rgba(255, 255, 255, 0.07);
+  color: #f3f4f6;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.gpt-chip:hover {
+  background: rgba(16, 185, 129, 0.2);
+  border-color: #10b981;
+}
+
 .hero-title {
   font-size: clamp(2.15rem, 5.5vw, 4.35rem);
   font-weight: 900;
@@ -1078,7 +1391,7 @@ body.intro-active .slop-app {
 
 .gen-controls {
   display: grid;
-  grid-template-columns: minmax(180px, 1fr) minmax(240px, 1.35fr) auto;
+  grid-template-columns: 1fr auto;
   gap: 16px;
   align-items: end;
   margin-bottom: 26px;
@@ -1528,6 +1841,11 @@ body.slop-999 .glass-card {
 }
 
 @media (max-width: 600px) {
+  .claude-card,
+  .gpt-card,
+  .ds-card {
+    padding: 22px 18px;
+  }
   .wafu-border-inner {
     padding: 30px 20px 28px;
   }

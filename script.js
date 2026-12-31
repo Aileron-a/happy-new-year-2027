@@ -1,27 +1,5 @@
 (() => {
-  // ===== 0. ?to=友達名 パーソナライズ対応 =====
-  const urlParams = new URLSearchParams(window.location.search);
-  const recipientName = (urlParams.get("to") || "").trim().slice(0, 24);
-  const bannerRecipient = document.getElementById("banner-recipient");
-  const recipientGreeting = document.getElementById("recipient-greeting");
-  const userNameInputEl = document.getElementById("user-name");
-  const wafuRecipient = document.getElementById("wafu-recipient");
-
-  if (recipientName) {
-    bannerRecipient.textContent = `${recipientName}へ`;
-    recipientGreeting.textContent = `💌 ${recipientName} 専用の 2027年年賀状が届きました！`;
-    recipientGreeting.classList.remove("hidden");
-    if (wafuRecipient) {
-      wafuRecipient.textContent = `${recipientName} 様`;
-      wafuRecipient.classList.remove("hidden");
-    }
-    if (userNameInputEl && !userNameInputEl.value) {
-      userNameInputEl.value = recipientName;
-    }
-    document.title = `謹賀新年 2027｜${recipientName}様へのご挨拶`;
-  }
-
-  // ===== 0.5. 第1幕（上品な和風年賀状）→ 第2幕（AIスロップ）転換制御 =====
+  // ===== 0. 第1幕（上品な和風年賀状）→ 第2幕（全LLM混合AIスロップ）転換制御 =====
   const wafuIntro = document.getElementById("wafu-intro");
   const openNengajoBtn = document.getElementById("open-nengajo-btn");
   const slopTransition = document.getElementById("slop-transition");
@@ -42,13 +20,13 @@
       slopTransition.classList.remove("hidden");
       transFill.style.width = "35%";
       transStatus.textContent = "⚠️ 従来の地味な和風挨拶を検出しました…";
-      transSub.textContent = "紫グラデーション・絵文字・冬桜を強制注入中...";
+      transSub.textContent = "DeepSeek-R1 が2027年の干支を検算中 (2027 mod 12 = 11)...";
     }, 320);
 
     setTimeout(() => {
       transFill.style.width = "82%";
-      transStatus.textContent = "🚀 AIスロップ最適化を適用中 (10x Synergy)...";
-      transSub.textContent = "未年の黄金羊と宇宙おせちをデプロイ中...";
+      transStatus.textContent = "🚀 GPT・Claude・Gemini・DeepSeek を強制合体中...";
+      transSub.textContent = "過剰追従・両論併記・紫グラデ・冬桜をフル注入中...";
     }, 760);
 
     setTimeout(() => {
@@ -63,12 +41,10 @@
       document.body.classList.remove("intro-active");
       window.scrollTo({ top: 0, behavior: "instant" });
 
-      document.title = recipientName
-        ? `✨ ${recipientName}へ！2027年 あけましておめでとう 🚀 | AkeomeAI 2027™`
-        : "✨ 2027年 あけましておめでとう！ 🚀 | AkeomeAI 2027™";
+      document.title = "✨ 2027年 あけましておめでとう！ 🚀 | AkeomeAI 2027™";
 
       launchFireworksSalvo();
-      showToast("🚀 真面目な年賀状を 2027年最新AIスロップ へ自動変換しました！✨");
+      showToast("🚀 真面目な年賀状を 4大LLMハイブリッドAIスロップ へ変換しました！✨");
     }, 1480);
   }
 
@@ -82,31 +58,8 @@
       transFill.style.width = "0%";
       wafuIntro.classList.remove("hidden", "glitching");
       document.body.classList.add("intro-active");
-      document.title = recipientName
-        ? `謹賀新年 2027｜${recipientName}様へのご挨拶`
-        : "謹賀新年 2027｜新年のご挨拶";
+      document.title = "謹賀新年 2027｜新年のご挨拶";
       window.scrollTo({ top: 0, behavior: "instant" });
-    });
-  }
-
-  // 名前入りURLコピー機能
-  const shareToInput = document.getElementById("share-to-input");
-  const copyShareUrlBtn = document.getElementById("copy-share-url-btn");
-  if (copyShareUrlBtn) {
-    copyShareUrlBtn.addEventListener("click", async () => {
-      const target = (shareToInput?.value || "").trim();
-      const baseUrl = `${window.location.origin}${window.location.pathname}`;
-      const finalUrl = target ? `${baseUrl}?to=${encodeURIComponent(target)}` : baseUrl;
-      try {
-        await navigator.clipboard.writeText(finalUrl);
-        showToast(
-          target
-            ? `🔗 「${target}」専用のAIスロップ年賀URLをコピーしました！🚀`
-            : "🔗 年賀ページURLをコピーしました！✨"
-        );
-      } catch {
-        showToast("⚠️ URLのコピーに失敗しました");
-      }
     });
   }
 
@@ -339,91 +292,85 @@
     showToast(cfg.msg);
   });
 
-  // ===== 5. AIおみくじ & 2027年バズワード抱負ジェネレーター =====
+  // ===== 5. AIおみくじ & 4大LLMスロップ流派ジェネレーター =====
   const LOADING_MESSAGES = [
-    "🧠 量子おめでたさニューラルネットを初期化中...",
-    "🐑 2027年・未年シナジーをディープラーニング解析中...",
-    "🌸 真冬に桜を咲かせるプロンプトを最適化中...",
-    "✨ 意味深な全角ダッシュとバズワードを調合中...",
+    "💬 ChatGPT: 素晴らしい質問ですね！まずはあなたを褒める準備をしています...",
+    "🧡 Claude: 絶対にその通りです！両論併記と丁寧な免責文を執筆中...",
+    "🐋 DeepSeek-R1: <think> うーん、2027年の運勢をもう一度検算しよう...</think>",
+    "✨ Gemini: 紫グラデと冬桜とタペストリーをシームレスに統合中...",
   ];
 
   const FORTUNE_BANK = {
-    synergy: {
+    gpt: {
       fortunes: [
-        "🌟 超・大吉 (Enterprise Edition)",
-        "🚀 シンギュラリティ大吉 Pro Max",
-        "💎 圧倒的・大吉 (v2027.1 LTS)",
+        "💬 GPT流・超大吉（まさに本質です👏）",
+        "🚀 GPT-5o 推奨・圧倒的大吉",
       ],
       headlines: [
-        "単なる1年ではありません。—— {name}の人生を再定義する革命の年です。",
-        "2027年、{name}は業界のゲームチェンジャーへと進化します。🚀",
+        "素晴らしい着眼点ですね！{name}の2027年は、単なる1年ではありません。—— 飛躍の年なのです。✨",
+        "おっしゃる通りです！率直に言って、{name}が今年うまくいく可能性は極めて高いです👏",
+      ],
+      bodies: [
+        "ここで重要なのは、単に頑張ることではなく、楽しむことそのものを戦略に組み込む点です。—— 2027年の{name}は、仕事・プライベート・美味しいごはんの3つをバランスよく両立できるでしょう。もしよろしければ、次に『{name}のための2027年・最強の飲み会プラン』も作成しましょうか？😊✨",
+        "まさに本質を突いています！2027年の未年は、{name}にとって単なる通過点ではありません。—— 自分らしさを最大限に発揮するターニングポイントなのです。迷ったときはまず美味しいものを食べましょう！もしご希望でしたら、年間スケジュール表に整理することもできますよ！🚀👏",
+      ],
+      buzzwords: ["単なるXではなくY", "まさに本質", "もしよろしければ次に…"],
+      actions: ["全角ダッシュ「——」で近況を送る", "友達の話を全力で褒めちぎる", "飲み会日程をMarkdown表にする"],
+      emojis: ["👏✨😊", "🚀💡📊", "🔥✅🌟"],
+    },
+    claude: {
+      fortunes: [
+        "🧡 Claude流・静かなる大吉（誠実な祝福）",
+        "✳ Artifacts Edition・穏やかな超大吉",
+      ],
+      headlines: [
+        "絶対にその通りです！{name}の2027年は、丁寧な歩みが実を結ぶ一年になるでしょう。",
+        "2027年における{name}の運勢について —— いくつかの観点から誠実に考察します。",
+      ],
+      bodies: [
+        "まず大前提として、新年の運勢はひとつの指標に過ぎず、過度な期待には慎重であるべきという見方もあります。一方で、{name}のこれまでの誠実な積み重ねを踏まえると、2027年は穏やかで豊かな実りをもたらす可能性が高いことも事実です。※なお、私はAIであり実体を持たないため初詣に同行することはできませんが、心より応援しております。",
+        "確かに、予測不可能な現代において一年先を見通すことには限界があります。しかしながら、{name}が周囲と築いてきた温かい関係性は、2027年においても確かな支えとなるでしょう。焦らずご自身のペースを大切にされることを、敬意をもってお勧めいたします。",
+      ],
+      buzzwords: ["絶対にその通りです！", "一方で〜も事実です", "私はAIであり実体を持たないため"],
+      actions: ["温かいお茶を淹れて静かに一年を振り返る", "誰かに丁寧な長文でお礼を送る", "両論併記でおせちの具材を選ぶ"],
+      emojis: ["✳🧡🍵", "📜🌿✨", "🕊️📖☕"],
+    },
+    deepseek: {
+      fortunes: [
+        "🐋 DeepSeek-R1・厳密証明済 大吉",
+        "🧠 DeepThink 18.4秒・最適解 大吉",
+      ],
+      headlines: [
+        "<think>待てよ、{name}の2027年を検算しよう…よし、大吉で間違いない。</think>",
+        "数学的帰納法により、{name}の2027年が最高になることが証明されました。",
+      ],
+      bodies: [
+        "思考ログ要約：うーん、{name}の2027年を占う必要がある。ちょっと待って、普通に『大吉』と言うだけでいいのか？いや、検算しよう。2027 = 未年。もふもふ度 > 0、友達と遊ぶ楽しさ → ∞。よって幸福度の極限は正の無限大に発散する。よし、矛盾はない。結論：{name}にとって2027年は圧倒的に良い年になります！",
+        "ちょっと待てよ、さっきの運勢計算で『お餅の美味しさ係数』を掛け忘れていた。再計算すると、{name}の2027年の総合運スコアは 99.97/100 点（誤差 ±0.03）に収束する。……※もし運勢が伸び悩んだ場合は、サーバーが混み合っていますのでしばらくしてからもう一度お試しください。",
+      ],
+      buzzwords: ["ちょっと待てよ、検算しよう", "サーバーが混み合っています", "lim(友情→∞)"],
+      actions: ["今年の抱負を14秒間深く思考する", "お年玉の配分を数式で最適化する", "混雑エラーが出ても焦らずリトライする"],
+      emojis: ["🐋🧠📐", "∑✨🐑", "⚠️🔄🚀"],
+    },
+    gemini: {
+      fortunes: [
+        "✨ Gemini流・超・大吉 (Enterprise Edition)",
+        "🚀 シンギュラリティ大吉 Pro Max",
+      ],
+      headlines: [
+        "はい、承知いたしました！{name}の2027年を再定義する次世代おみくじです。🚀",
         "新たな地平が今、{name}の前にシームレスに開かれました。✨",
       ],
       bodies: [
         "急速に変化する2027年において、{name}の選択はまさにパラダイムシフトと言えるでしょう。革新性、持続可能性、そして圧倒的なお餅の消化力をシームレスに統合することで、前例のないシナジーが解き放たれます。—— さあ、無限の可能性のタペストリーへと飛び込みましょう！🚀✨",
-        "これまでの常識は、もはやレガシーに過ぎません。未年（ひつじ）の持つ静かな破壊力とエンパワーメントを最大限にレバレッジすることで、{name}の幸福度KPIは前年比10xを軽々と突破するでしょう。迷わずアクセルを踏み込むときです！💎🔥",
+        "これまでの常識は、もはやレガシーに過ぎません。未年（ひつじ）の持つもふもふ感とエンパワーメントを最大限にレバレッジすることで、{name}の幸福度KPIは前年比10xを軽々と突破するでしょう！💎🔥",
       ],
-      buzzwords: ["パラダイムシフト", "エコシステム共創", "アジャイル初詣", "次世代シナジー", "ハイパー最適化"],
-      actions: ["お餅をアジャイルに焼く", "初夢をKPI化する", "全角ダッシュを1日3回使う", "朝日に向かってシナジーと叫ぶ"],
-      emojis: ["🚀✨💎", "🔥🌟⚡", "🐑🚀🌈"],
-    },
-    wellness: {
-      fortunes: [
-        "🌿 持続可能・大吉 (Carbon Neutral)",
-        "✨ マインドフル・超大吉",
-        "🌸 ホリスティック・中吉 Plus",
-      ],
-      headlines: [
-        "{name}の内なるウェルビーイングが、2027年に美しく花開きます。🌿",
-        "それは休息ではありません。—— {name}の魂を再起動する戦略的リトリートです。",
-      ],
-      bodies: [
-        "ノイズの多い現代社会の中で、{name}は2027年、真のバランスと内なる調和という新たな地平に到達します。こたつでの深呼吸、温かい緑茶、そして未年のもふもふエネルギーが織りなす極上のタペストリーが、あなたの毎日を優しくエンパワーするでしょう。✨🌿",
-        "無理に走る必要はありません。—— むしろ立ち止まることこそが、2027年における最大のイノベーションなのです。{name}の心が紡ぎ出す静かなシナジーは、やがて周囲の人々へも温かなインスピレーションとして波及していきます。🐑🌸",
-      ],
-      buzzwords: ["持続可能な昼寝", "ホリスティックこたつ", "ウェルビーイング駆動", "心のデフラグ"],
-      actions: ["みかんを丁寧に剥いて瞑想する", "羊を数える前に即入眠する", "白湯を飲みながら未来を語る"],
-      emojis: ["🌿✨🐑", "🌸🍵💎", "🌅🕊️✨"],
-    },
-    wealth: {
-      fortunes: [
-        "💰 爆益・大吉 (IPO確定モード)",
-        "💎 億り人・大吉 Ultimate",
-        "📈 右肩上がり・超大吉",
-      ],
-      headlines: [
-        "{name}の2027年お年玉ROIが、過去最高値を更新する予兆です！📈",
-        "資産と幸福の複利効果が、{name}のもとへ一斉に収束します。💎",
-      ],
-      bodies: [
-        "2027年の未年は、{name}にとって圧倒的なリターンを生み出す黄金期となるでしょう。単なる節約ではなく、未来への戦略的投資と大胆なピボットを掛け合わせることで、財布の流動性と心の豊かさが同時にスケールアップします。—— まさに資産形成のゲームチェンジャーです！💰🚀",
-        "チャンスは準備された者のもとにシームレスに訪れます。{name}の直感という名の独自アルゴリズムが冴え渡り、思わぬ臨時収入と素晴らしいご縁が次々とデプロイされる一年になるでしょう。✨💎",
-      ],
-      buzzwords: ["お年玉レバレッジ", "複利のタペストリー", "爆速キャッシュフロー", "黄金比マネタイズ"],
-      actions: ["財布をネオンカラーに磨く", "招き猫にAPI連携を祈る", "小銭をクラウド管理する"],
-      emojis: ["💎💰🚀", "📈✨👑", "🪙🔥🌟"],
-    },
-    chill: {
-      fortunes: [
-        "🐑 もふもふ・大吉 (完全自動化)",
-        "☁️ クラウド羊・極大吉",
-        "🛌 ぬくぬく・大吉 v2027",
-      ],
-      headlines: [
-        "2027年、{name}は「がんばらないイノベーション」を極めます。🐑✨",
-        "こたつから一歩も出ずに、{name}の運命が勝手に最適化されます。☁️",
-      ],
-      bodies: [
-        "未年（ひつじ）である2027年は、{name}にとって極上のもふもふ体験を享受するための特別なシーズンです。面倒なタスクはすべて架空のAIエージェントに丸投げし、あなたはただお雑煮を楽しみながら穏やかな幸福の波に乗るだけ。—— これぞ究極のライフハックと言えるでしょう！🐑🎍",
-        "完璧を目指す必要はありません。{name}が「まあいっか」と笑った瞬間、宇宙のアルゴリズムが自動的に最良のシナリオを選択してくれます。2027年は、肩の力を抜いたまま最高の成果を受け取る一年です！✨☁️",
-      ],
-      buzzwords: ["もふもふ駆動開発", "ゼロ努力シナジー", "こたつファースト", "全自動ハピネス"],
-      actions: ["羊の動画を見て癒やされる", "三が日は一歩も外に出ない", "お餅にきな粉を無限追加する"],
-      emojis: ["🐑☁️✨", "🎍🍡🌸", "🛌💎🌟"],
+      buzzwords: ["パラダイムシフト", "無限のタペストリー", "シームレスに再定義"],
+      actions: ["1月なのに桜の絵文字を添える", "お餅をアジャイルに焼く", "すべてを紫とシアンで光らせる"],
+      emojis: ["🚀✨💎", "🌸🐑🌈", "🔥🌟⚡"],
     },
   };
 
-  const userNameInput = document.getElementById("user-name");
   const vibeSelect = document.getElementById("vibe-select");
   const generateBtn = document.getElementById("generate-btn");
   const rerollBtn = document.getElementById("reroll-btn");
@@ -448,10 +395,9 @@
     if (isGenerating) return;
     isGenerating = true;
 
-    const rawName = userNameInput.value.trim();
-    const displayName = rawName || "あなた";
+    const displayName = "あなた";
     const vibeKey = vibeSelect.value;
-    const pool = FORTUNE_BANK[vibeKey] || FORTUNE_BANK.synergy;
+    const pool = FORTUNE_BANK[vibeKey] || FORTUNE_BANK.gpt;
 
     resultBox.classList.add("hidden");
     loadingBox.classList.remove("hidden");
@@ -511,6 +457,25 @@
     } catch {
       showToast("⚠️ クリップボードへのコピーに失敗しました");
     }
+  });
+
+  // ===== 6.5. DeepSeek「サーバー混雑」ボタン & ChatGPT勝手な提案チップ =====
+  const dsRethinkBtn = document.getElementById("ds-rethink-btn");
+  const dsBusyAlert = document.getElementById("ds-busy-alert");
+  if (dsRethinkBtn && dsBusyAlert) {
+    dsRethinkBtn.addEventListener("click", () => {
+      dsBusyAlert.classList.remove("hidden");
+      showToast("🐋 DeepSeek: サーバーが混み合っています。しばらくしてからもう一度お試しください。");
+    });
+  }
+
+  document.querySelectorAll(".gpt-chip").forEach((chip) => {
+    chip.addEventListener("click", (e) => {
+      const reply = e.currentTarget.dataset.gptReply;
+      const rect = e.currentTarget.getBoundingClientRect();
+      spawnBurst(rect.left + rect.width / 2, rect.top, 24, true);
+      showToast(`💬 ${reply}`);
+    });
   });
 
   // ===== 6. ジョークお付き合いプランボタン =====
