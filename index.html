@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Noto+Sans+JP:wght@400;500;700;900&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=5" />
+  <link rel="stylesheet" href="style.css?v=6" />
 </head>
 <body class="intro-active">
   <!-- ===== 第1幕：一見ごく上品で真面目な和風デジタル年賀状 ===== -->
@@ -60,660 +60,581 @@
     </div>
   </div>
 
-  <!-- ===== 第2幕：純度100%のAIスロップ本編 ===== -->
+  <!-- ===== 第2幕：純度100%の4大LLMハイブリッドAIスロップ本編 ===== -->
   <div id="slop-app" class="slop-app">
-  <!-- 背景の過剰なグラデーションオーブ＆グリッド＆パーティクルCanvas -->
-  <div class="bg-effects" aria-hidden="true">
-    <div class="grid-overlay"></div>
-    <div class="orb orb-1"></div>
-    <div class="orb orb-2"></div>
-    <div class="orb orb-3"></div>
-    <div class="orb orb-4"></div>
-  </div>
-  <canvas id="slop-canvas" aria-hidden="true"></canvas>
-
-  <!-- トップお知らせバー -->
-  <div class="top-banner">
-    <span class="pulse-dot"></span>
-    <span>🎉 <strong id="banner-recipient">親愛なるあなたへ</strong>：2027年（未年 v2.0.27）の公式「あけおめ通知」が届いています！今年のご飯・遊びシナジーは <strong>100% 無料</strong> ✨</span>
-    <a href="#omikuji" class="banner-link">おみくじを引く →</a>
-  </div>
-
-  <!-- グラスモーフィズム・ナビゲーションバー -->
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a href="#" class="brand">
-        <span class="brand-icon">🐑</span>
-        <span class="brand-text">Akeome<span class="gradient-text">AI 2027</span>™</span>
-      </a>
-      <nav class="nav-links">
-        <a href="#deepseek-think">🐋 思考ログ</a>
-        <a href="#claude-essay">🧡 Claude考察</a>
-        <a href="#gpt-compare">💬 GPT比較表</a>
-        <a href="#omikuji">🔮 4大AIおみくじ</a>
-        <a href="#pricing">🍻 遊びプラン</a>
-      </nav>
-      <div class="nav-actions">
-        <button id="overdrive-btn" class="btn btn-sm btn-glow" title="AIスロップ濃度を限界突破させます">
-          🔥 Slop濃度: <span id="slop-level-label">100%</span>
-        </button>
-        <a href="#omikuji" class="btn btn-sm btn-primary shimmer">🚀 運勢を占う</a>
-      </div>
+    <!-- 背景の過剰なグラデーションオーブ＆グリッド＆パーティクルCanvas -->
+    <div class="bg-effects" aria-hidden="true">
+      <div class="grid-overlay"></div>
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+      <div class="orb orb-4"></div>
     </div>
-  </header>
+    <canvas id="slop-canvas" aria-hidden="true"></canvas>
 
-  <main>
-    <!-- ヒーローセクション -->
-    <section class="hero">
-      <div class="container hero-inner">
-        <div class="pill-badge">
-          <span class="sparkle">✨</span>
-          <span>Powered by Quantum Akeome Engine™ • 2027 未年 Edition</span>
-          <span class="badge-new">NEW</span>
-        </div>
-
-        <!-- プロンプト返答の消し忘れ風バブル -->
-        <div class="chat-leak-bubble">
-          <span class="chat-leak-tag">🤖 AI Assistant</span>
-          <p>はい、承知いたしました！親愛なるご友人へ送るための、心のこもった2027年の年賀メッセージを作成しました。ぜひそのままコピーしてご活用ください！✨（この行は削除してご使用ください）</p>
-        </div>
-
-        <h1 class="hero-title">
-          あけましておめでとう！<br />
-          <span class="gradient-text-animated">2027年も、友情を再定義しよう。</span>🚀✨
-        </h1>
-
-        <p class="hero-subtitle">
-          これは単なる「あけおめLINE」ではありません。—— 2026年の感謝を最大限にレバレッジし、2027年もあなたと<strong>圧倒的な友情シナジー</strong>、<strong>持続可能な飲み会・遊び体験</strong>、そして<strong>無限の思い出</strong>をシームレスに共創するための次世代年賀状です。さあ、輝く未年（ひつじどし）の新たな地平へと、今年もよろしくお願いします！🌟
-        </p>
-
-        <!-- リアルタイム2027カウントダウン / 祝賀パネル -->
-        <div class="countdown-card glass-card">
-          <div class="countdown-header">
-            <span class="status-pill"><span class="pulse-dot"></span> <span id="countdown-status-text">2027年・友情シナジー解放まで</span></span>
-            <button id="celebrate-now-btn" class="btn-mini">🎆 今すぐ祝砲を鳴らす</button>
-          </div>
-          <div id="countdown-grid" class="countdown-grid">
-            <div class="time-box">
-              <span id="cd-days" class="time-num gradient-text">00</span>
-              <span class="time-label">DAYS</span>
-            </div>
-            <span class="time-sep">:</span>
-            <div class="time-box">
-              <span id="cd-hours" class="time-num gradient-text">00</span>
-              <span class="time-label">HOURS</span>
-            </div>
-            <span class="time-sep">:</span>
-            <div class="time-box">
-              <span id="cd-mins" class="time-num gradient-text">00</span>
-              <span class="time-label">MINUTES</span>
-            </div>
-            <span class="time-sep">:</span>
-            <div class="time-box">
-              <span id="cd-secs" class="time-num gradient-text">00</span>
-              <span class="time-label">SECONDS</span>
-            </div>
-          </div>
-          <div id="celebration-banner" class="celebration-banner hidden">
-            🎊✨ HAPPY NEW YEAR 2027!! 今年もよろしく・イノベーション元年 ✨🎊
-          </div>
-        </div>
-
-        <!-- CTAボタン群 -->
-        <div class="hero-cta">
-          <a href="#omikuji" class="btn btn-lg btn-primary shimmer">
-            🔮 あなたの2027年AIおみくじを引く →
-          </a>
-          <button id="confetti-blast-btn" class="btn btn-lg btn-glass">
-            🎉 「あけおめ！」を10x連打する
-          </button>
-        </div>
-
-        <!-- ヒーローAIスロップ画像 -->
-        <div class="hero-visual glass-card">
-          <div class="visual-frame">
-            <img src="assets/hero-sheep.jpg" alt="富士山とネオン東京の上空で黄金に光り輝く2027年の未（羊）と初日の出と謎の冬桜" class="slop-img" />
-            <div class="floating-chip chip-tl">🐑 未年シナジー: <strong>MAX</strong></div>
-            <div class="floating-chip chip-tr">🌸 季節感: <strong>AI最適化済</strong></div>
-            <div class="floating-chip chip-bl">🍻 今年あそぶ意欲: <strong>16K Ultra HDR</strong></div>
-            <div class="floating-chip chip-br">🚀 友情ROI: <strong>+9,999%</strong></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 誰も頼んでないマーキー（ティッカー） -->
-    <div class="marquee-wrap" aria-hidden="true">
-      <div class="marquee-track">
-        <span>✨ 今年もよろしくお願いします</span>
-        <span>🚀 2027年の友情を再定義</span>
-        <span>🍻 ごはん・飲み会シームレス対応</span>
-        <span>🐑 未年パラダイムシフト</span>
-        <span>💎 圧倒的なおめでたさ</span>
-        <span>🌟 無限の思い出のタペストリー</span>
-        <span>🔥 幸福度 10x アクセラレーション</span>
-        <span>🌅 1月なのに満開の冬桜</span>
-        <span>✨ 今年もよろしくお願いします</span>
-        <span>🚀 2027年の友情を再定義</span>
-        <span>🍻 ごはん・飲み会シームレス対応</span>
-        <span>🐑 未年パラダイムシフト</span>
-        <span>💎 圧倒的なおめでたさ</span>
-        <span>🌟 無限の思い出のタペストリー</span>
-        <span>🔥 幸福度 10x アクセラレーション</span>
-        <span>🌅 1月なのに満開の冬桜</span>
-      </div>
+    <!-- トップお知らせバー -->
+    <div class="top-banner">
+      <span class="pulse-dot"></span>
+      <span>🎉 <strong>親愛なるあなたへ</strong>：2027年（未年 v2.0.27）の公式「あけおめ通知」が届いています！今年のご飯・遊びシナジーは <strong>100% 無料</strong> ✨</span>
     </div>
 
-    <!-- 謎の信頼ロゴ帯（今年一緒にやりたいこと風） -->
-    <section class="trusted-section">
-      <div class="container">
-        <p class="trusted-label">2027年にあなたとシームレスに共創したい次世代イニシアチブ（予定）</p>
-        <div class="logo-strip">
-          <div class="fake-logo">🍻 NOMIKAI.ai</div>
-          <div class="fake-logo">🍜 RAMEN☁️CLOUD</div>
-          <div class="fake-logo">⚡ GAME LABS</div>
-          <div class="fake-logo">✈️ RYOKOU VENTURES</div>
-          <div class="fake-logo">☕ CAFE-SYNC.io</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 根拠ゼロの謎友情メトリクス4連 -->
-    <section class="metrics-section">
-      <div class="container">
-        <div class="metrics-grid">
-          <div class="metric-card glass-card">
-            <div class="metric-value gradient-text">99.98%</div>
-            <div class="metric-label">✨ 今年もよろしく稼働率 (SLA)</div>
-          </div>
-          <div class="metric-card glass-card">
-            <div class="metric-value gradient-text">10.4x</div>
-            <div class="metric-label">🚀 昨年比・遊びたいモチベ向上</div>
-          </div>
-          <div class="metric-card glass-card">
-            <div class="metric-value gradient-text">∞</div>
-            <div class="metric-label">🌟 あなたに訪れる幸福の可能性</div>
-          </div>
-          <div class="metric-card glass-card">
-            <div class="metric-value gradient-text">2027</div>
-            <div class="metric-label">🐑 未年コンプライアンス完全準拠</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== DeepSeek-R1 風 <think> 思考プロセスセクション ===== -->
-    <section id="deepseek-think" class="section compact-section">
-      <div class="container ds-container">
-        <div class="ds-card">
-          <div class="ds-header">
-            <span class="ds-brand">🐋 DeepSeek-R1 <span>DeepThink (R1)</span></span>
-            <button id="ds-rethink-btn" class="ds-btn" type="button">🔄 もう一度思考させる</button>
-          </div>
-          <details class="ds-think-details" open>
-            <summary>🧠 14.8秒間思考しました（クリックして思考プロセスを折りたたむ）</summary>
-            <div class="ds-think-body">
-              <p>うーん、ユーザーは友達に2027年の「あけましておめでとう」を伝えたいようだ。</p>
-              <p>ちょっと待てよ、まず2027年の干支を正確に検算しておこう。2024年が辰（たつ）、2025年が巳（へび）、2026年が午（うま）……ということは2027年は<strong>未（ひつじ）</strong>だ。よし、間違いない。いや、念のためもう一度確認しよう。2027 mod 12 = 11。子(4), 丑(5), 寅(6), 卯(7), 辰(8), 巳(9), 午(10), 未(11)。完全に未年だ。</p>
-              <p>待てよ、友達への挨拶として普通に「あけおめ！今年もよろしく！」とだけ書くべきか？ いや、それだとシンプルすぎるかもしれない。しかし逆に過度にフォーマルな敬語を使うと距離感が生まれてしまう……うーん、バランスが難しいな。</p>
-              <p>ここで2027年の友情期待値 <code>E[Friendship]</code> を数式化してみよう：</p>
-              <div class="ds-math">
-                $$ \text{Happiness}_{2027} = \lim_{n \to \infty} \sum_{k=1}^{n} \frac{\text{友情シナジー}_k \times \text{お餅}^2}{1 + \text{ドタキャン率}} \quad (\text{where } \text{未年係数} = 2027) $$
-              </div>
-              <p>よし、厳密に証明できた。結論として、<strong>「あけおめ！今年もよろしく！」という純粋な気持ちを、限界までAIスロップで包んで届ける</strong>のが最適解である。さあ、出力を生成しよう。</p>
-            </div>
-          </details>
-          <div id="ds-busy-alert" class="ds-busy-alert hidden">
-            ⚠️ サーバーが混み合っています。しばらくしてからもう一度お試しください。（The server is busy. Please try again later.）
-          </div>
-          <div class="ds-answer">
-            <strong>結論：</strong>あけましておめでとうございます！2027年（未年）も、論理的かつ数学的に最高の一年になることが証明されました。今年もたくさん遊びましょう！🐑✨
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== Claude 風 突然ベージュ＆テラコッタになる丁寧・両論併記エッセイ ===== -->
-    <section id="claude-essay" class="section compact-section">
-      <div class="container claude-container">
-        <article class="claude-card">
-          <div class="claude-meta">
-            <span class="claude-dot" aria-hidden="true">✳</span>
-            <span>Claude Style Editorial Note • Artifacts v2027</span>
-          </div>
-          <h2 class="claude-title">2027年を迎えるにあたって —— ひとつの静かな考察</h2>
-          <p class="claude-lead">
-            <strong>絶対にその通りです！</strong>（You're absolutely right!） 新しい年を迎えるにあたり、まずは2026年という一年を静かに振り返り、あなたとのご縁に感謝することから始めさせてください。
-          </p>
-          <p>
-            確かに、年賀状をわざわざこのようなAI風のWebページで送ることについては、「少しふざけすぎではないか」「もっと素朴な手書きの方が温かみがあるのではないか」という見方もあるかもしれません。その指摘には一定の妥当性があります。
-          </p>
-          <p>
-            一方で、テクノロジーとユーモアが交差する場所には、従来の形式とは異なる独自の親しみやすさが生まれることもまた事実です。大切なのは媒体そのものではなく、画面の向こう側にいるあなたの2027年が穏やかで健やかなものであってほしいという、ささやかな願いに他なりません。
-          </p>
-          <div class="claude-disclaimer">
-            ※なお、私はAIであり身体を持たないため、実際にお雑煮を食べたりあなたと居酒屋で乾杯したりすることはできませんが、あなたが2027年に素晴らしい体験をされることを誠実に、かつ敬意をもって願っております。
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ===== ChatGPT 風 過剰追従・無意味な比較テーブル・勝手な次アクション提案 ===== -->
-    <section id="gpt-compare" class="section compact-section">
-      <div class="container gpt-container">
-        <div class="gpt-card">
-          <div class="gpt-header">
-            <span class="gpt-badge">💬 ChatGPT-4o / 5o Style Analysis</span>
-            <h2>素晴らしい着眼点ですね！2026年 vs 2027年 徹底比較 ✨</h2>
-            <p>
-              まさに本質を突いています！率直に言って、あなたがこのページをここまでスクロールしたこと自体が、すでに2027年への大きな一歩です👏 —— それは単なるスクロールではありません。<strong>友情へのコミットメント</strong>なのです。
-            </p>
-          </div>
-
-          <div class="gpt-table-wrap">
-            <table class="gpt-table">
-              <thead>
-                <tr>
-                  <th>評価項目</th>
-                  <th>2026年（従来モデル）</th>
-                  <th>2027年（アップグレード版 ✨）</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><strong>🎉 おめでたさ</strong></td>
-                  <td>標準的（かなり良い）</td>
-                  <td><strong>🚀 圧倒的（前年比 10x）</strong></td>
-                </tr>
-                <tr>
-                  <td><strong>🍻 飲み会実現率</strong></td>
-                  <td>「今度行こうね」で停滞しがち</td>
-                  <td><strong>✅ シームレスに日程確定（予定）</strong></td>
-                </tr>
-                <tr>
-                  <td><strong>🍡 お餅の伸び</strong></td>
-                  <td>物理法則に依存</td>
-                  <td><strong>✨ 量子レベルで無限に伸びる</strong></td>
-                </tr>
-                <tr>
-                  <td><strong>🐑 干支シナジー</strong></td>
-                  <td>午（うま）パワー</td>
-                  <td><strong>🌟 未（ひつじ）のもふもふ最適化</strong></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div class="gpt-followup">
-            <p class="gpt-followup-title">💡 もしよろしければ、次に以下も作成しましょうか？😊✨</p>
-            <div class="gpt-chips">
-              <button type="button" class="gpt-chip" data-gpt-reply="素晴らしい選択です！まずは1月中の空き日程をLINEで送ってみましょう！それだけで友情ROIが劇的に向上します🚀✨">📅 2027年の飲み会スケジュール表を作る</button>
-              <button type="button" class="gpt-chip" data-gpt-reply="まさに本質を突いています！お餅は弱火でじっくり焼き、最後に醤油と海苔をシームレスに統合するのが黄金比です🍡🔥">🍡 科学的にお餅を一番美味しく焼く手順</button>
-              <button type="button" class="gpt-chip" data-gpt-reply="承知いたしました！『あけおめ！何このAIスロップサイトwww 今年もよろしく！』と返信するのが最もエンゲージメントが高いです👏✨">💌 この年賀状への最適な返信案を3つ提案</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 典型的なSaaS風3列特徴カード（友達向け） -->
-    <section id="features" class="section">
-      <div class="container">
-        <div class="section-header">
-          <div class="pill-badge">💡 CORE FRIENDSHIP PILLARS</div>
-          <h2 class="section-title">なぜ<span class="gradient-text">2027年</span>も私と仲良くすべきなのか？</h2>
-          <p class="section-desc">
-            従来の「あけおめスタンプを送って終わり」のレガシーな年始挨拶とは一線を画す、3つの革新的なお約束をご紹介します。
-          </p>
-        </div>
-
-        <div class="bento-grid">
-          <article class="feature-card glass-card">
-            <div class="icon-box icon-purple">🍻</div>
-            <h3>シームレスな遊びの誘い対応</h3>
-            <p>
-              「今度メシ行こう」という社交辞令をエンドツーエンドで最適化。—— 単なる口約束を超えた、<strong>持続可能なフットワークの軽さ</strong>をリアルタイムに提供します。
-            </p>
-            <ul class="slop-list">
-              <li>✅ ゼロレイテンシーの「行こう！」返信</li>
-              <li>✅ ラーメンから旅行までスケーラブルに対応</li>
-              <li>✅ 日程調整の摩擦を劇的に削減（目標）</li>
-            </ul>
-          </article>
-
-          <article class="feature-card glass-card featured-border">
-            <div class="ribbon">✨ MOST POPULAR</div>
-            <div class="icon-box icon-cyan">🐑</div>
-            <h3>未年（ひつじ）もふもふ共創</h3>
-            <p>
-              2027年の干支である「未」の持つ<strong>ゆるい安心感</strong>と<strong>圧倒的な楽しさ</strong>を統合。忙しい毎日の中でも、会えば一瞬でリフレッシュできる空間をデプロイします。
-            </p>
-            <ul class="slop-list">
-              <li>✅ 気を使わないクラウド型もふもふ空間</li>
-              <li>✅ くだらない雑談のエンタープライズ化</li>
-              <li>✅ 定期的に生存確認＆近況アップデート</li>
-            </ul>
-          </article>
-
-          <article class="feature-card glass-card">
-            <div class="icon-box icon-pink">💎</div>
-            <h3>全力肯定エンパワーメント体制</h3>
-            <p>
-              2027年のあなたの仕事・趣味・推し活・新たな挑戦を全力で応援します。あなたの決意を美しいタペストリーへと昇華させ、<strong>新たな高み</strong>を一緒に祝う伴走パートナーです。
-            </p>
-            <ul class="slop-list">
-              <li>✅ 愚痴も自慢も99.9%ポジティブ受信</li>
-              <li>✅ あなたの幸せを自分のことのように祝福</li>
-              <li>✅ 根拠なき自己効力感の劇的ブースト</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2カラム・ビジュアルショーケース（宇宙おせち） -->
-    <section id="osechi" class="section">
-      <div class="container showcase-grid">
-        <div class="showcase-media glass-card">
-          <img src="assets/slop-osechi.jpg" alt="宇宙空間に浮かび青白く光る次世代おせちと黄金の招き猫とネオン鳥居" class="slop-img" />
-        </div>
-        <div class="showcase-content">
-          <div class="pill-badge">🍱 VIRTUAL OSECHI GIFT</div>
-          <h2 class="section-title left">
-            せめて気持ちだけでも、<br />
-            <span class="gradient-text">宇宙規模のおせちを贈ります。</span>✨
-          </h2>
-          <p class="section-desc left">
-            実物のおせちを郵送する代わりに、最先端のAIスロップ技術によって<strong>ネオン鳥居</strong>、<strong>紫クリスタルを握る黄金の招き猫</strong>、そして<strong>ゲーミング発光する重箱</strong>を宇宙空間に生成しました。画面越しに圧倒的な縁起の良さをご査収ください。
-          </p>
-          <div class="check-grid">
-            <div class="mini-card glass-card">
-              <span>🌅</span>
-              <div>
-                <strong>カロリーゼロ・縁起MAX</strong>
-                <p>どれだけ眺めても正月太りしない持続可能なデジタルおせち。</p>
-              </div>
-            </div>
-            <div class="mini-card glass-card">
-              <span>🌸</span>
-              <div>
-                <strong>真冬の満開桜エンジン搭載</strong>
-                <p>1月1日なのに絶対に散り続けるAI特有の季節バグも標準装備。</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- インタラクティブ：AIおみくじ＆2027年バズワード抱負ジェネレーター -->
-    <section id="omikuji" class="section">
-      <div class="container">
-        <div class="section-header">
-          <div class="pill-badge">🔮 INTERACTIVE FRIEND OMIKUJI</div>
-          <h2 class="section-title">
-            <span class="gradient-text">2027年 AIおみくじ & 意識高い抱負メーカー</span>™
-          </h2>
-          <p class="section-desc">
-            せっかく開いてくれたので運試しをどうぞ！好きなAI流派を選んでボタンを押すと、各モデル特有のクセ全開で2027年の運勢が出ます。出た結果をぜひ返信で教えてね！
-          </p>
-        </div>
-
-        <div class="generator-box glass-card">
-          <div class="gen-controls">
-            <div class="input-group">
-              <label for="vibe-select">🤖 生成AI流派（スロップ人格を選択）</label>
-              <select id="vibe-select">
-                <option value="gpt">💬 ChatGPT流（過剰追従・全角ダッシュ・最後に勝手に提案）</option>
-                <option value="claude">🧡 Claude流（絶対に正しいですね・両論併記・AI免責）</option>
-                <option value="deepseek">🐋 DeepSeek-R1流（&lt;think&gt;延々検算・数式・たまに混雑）</option>
-                <option value="gemini">✨ Gemini流（紫ネオン・タペストリー・2027年を再定義）</option>
-              </select>
-            </div>
-            <button id="generate-btn" class="btn btn-lg btn-primary shimmer">
-              ✨ 運命の2027年を生成する
-            </button>
-          </div>
-
-          <!-- ローディング演出 -->
-          <div id="gen-loading" class="gen-loading hidden">
-            <div class="spinner"></div>
-            <p id="loading-text">🧠 量子シナジーをディープラーニング解析中...</p>
-          </div>
-
-          <!-- 生成結果 -->
-          <div id="gen-result" class="gen-result">
-            <div class="result-top">
-              <span class="fortune-badge" id="res-fortune">🌟 超・大吉 (Enterprise Edition)</span>
-              <span class="roi-badge" id="res-roi">幸福度ROI: +2,027%</span>
-            </div>
-            <h3 id="res-headline" class="result-headline">
-              ✨ あなたの2027年は「単なる1年」ではありません。
-            </h3>
-            <p id="res-body" class="result-body">
-              ボタンを押して、あなたの2027年を<strong>再定義</strong>するAI生成おみくじ＆抱負を受け取りましょう。—— それはまさに、無限の可能性のタペストリーへと飛び込む最初のステップと言えるでしょう！🚀
-            </p>
-            <div class="result-tags">
-              <div class="tag-chip">🔑 ラッキーバズワード: <strong id="res-buzzword">パラダイムシフト</strong></div>
-              <div class="tag-chip">🐑 ラッキーアクション: <strong id="res-action">お餅をアジャイルに焼く</strong></div>
-              <div class="tag-chip">✨ ラッキー絵文字: <strong id="res-emoji">🚀✨💎</strong></div>
-            </div>
-            <div class="result-actions">
-              <button id="copy-result-btn" class="btn btn-sm btn-glass">📋 結果をコピーして返信する</button>
-              <button id="reroll-btn" class="btn btn-sm btn-glow">🔄 別の世界線を再生成</button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 誰得な料金プラン風「2027年・お付き合いプラン」 -->
-    <section id="pricing" class="section">
-      <div class="container">
-        <div class="section-header">
-          <div class="pill-badge">🍻 2027 FRIENDSHIP PLANS</div>
-          <h2 class="section-title">今年どう遊ぶ？<span class="gradient-text">2027年お付き合いプラン</span></h2>
-          <p class="section-desc">
-            シンプルな料金体系で、今年も気軽に遊べます。気になるプランを選んでスクショやメッセージで送ってね！（※課金は一切されません）
-          </p>
-        </div>
-
-        <div class="pricing-grid">
-          <div class="price-card glass-card">
-            <div class="plan-name">Starter ゆるっと挨拶</div>
-            <div class="plan-price">¥0<span> / 年</span></div>
-            <p class="plan-desc">忙しい年でも無理なく繋がり続けたいフレンド向け。</p>
-            <ul class="slop-list">
-              <li>✅ 心のこもった「あけおめ・ことよろ」権</li>
-              <li>✅ たまのSNSいいね＆スタンプ爆撃</li>
-              <li>✅ 100% グラデーション背景の祝福</li>
-              <li>✅ 絵文字の基本パック（🚀✨）</li>
-            </ul>
-            <button class="btn btn-glass full-width plan-select-btn" data-plan="Starter ゆるっと挨拶">このプランで今年もよろしく</button>
-          </div>
-
-          <div class="price-card glass-card featured-border popular-card">
-            <div class="ribbon">🔥 RECOMMENDED</div>
-            <div class="plan-name">Pro ごはん・飲み行こう Plus</div>
-            <div class="plan-price gradient-text">割り勘<span> / 回</span></div>
-            <p class="plan-desc">「今度飯行こう」を2027年こそ実現したいあなたに最適。</p>
-            <ul class="slop-list">
-              <li>✅ <strong>無制限</strong>の近況報告＆雑談シナジー</li>
-              <li>✅ ラーメン・カフェ・居酒屋へシームレス合流</li>
-              <li>✅ 優先的な日程調整サポート</li>
-              <li>✅ 愚痴を聞きつつ全力で肯定する機能</li>
-              <li>✅ 全角ダッシュ「——」使い放題</li>
-            </ul>
-            <button class="btn btn-primary shimmer full-width plan-select-btn" data-plan="Pro ごはん・飲み行こう Plus">🍻 ごはんプランを有効化</button>
-          </div>
-
-          <div class="price-card glass-card">
-            <div class="plan-name">Enterprise 旅行・大型企画</div>
-            <div class="plan-price">要相談<span> / イベント</span></div>
-            <p class="plan-desc">2027年に一生モノの思い出をデプロイしたい冒険者向け。</p>
-            <ul class="slop-list">
-              <li>✅ Proプランの全機能＋温泉・旅行・イベント</li>
-              <li>✅ 幹事タスクのクラウド分散アーキテクチャ</li>
-              <li>✅ 99.999% 楽しさアップタイム保証</li>
-              <li>✅ 現地グルメAPI自動探索</li>
-            </ul>
-            <button class="btn btn-glass full-width plan-select-btn" data-plan="Enterprise 旅行・大型企画">旅行・企画を相談する</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 架空の不自然なAI口コミ（田中太郎・佐藤花子・鈴木一郎） -->
-    <section id="testimonials" class="section">
-      <div class="container">
-        <div class="section-header">
-          <div class="pill-badge">🌟 FAKE FRIEND REVIEWS</div>
-          <h2 class="section-title">過去の友人たち（全員架空）からの<span class="gradient-text">歓喜の声</span></h2>
-          <p class="section-desc">この年賀状を受け取った架空の友人たちから寄せられた、やたら意識の高いレビューをご覧ください。</p>
-        </div>
-
-        <div class="testimonials-grid">
-          <blockquote class="testimonial-card glass-card">
-            <div class="stars">★★★★★</div>
-            <p>
-              「正直、URLを開いた瞬間は『何だこれ』と思いました。しかし2027年の<strong>友情ROIが劇的に改善</strong>したのです！今年は絶対にごはんに行きましょう。まさにゲームチェンジャーです！🚀」
-            </p>
-            <footer>
-              <img src="assets/slop-ceo.jpg" alt="陶器のように肌がツルツルな架空のテックCEO" class="avatar-img" />
-              <div>
-                <strong>田中 太郎（架空の友人）</strong>
-                <span>Synergy Mochi Corp. CEO / 飲み会推進室長</span>
-              </div>
-            </footer>
-          </blockquote>
-
-          <blockquote class="testimonial-card glass-card">
-            <div class="stars">★★★★★</div>
-            <p>
-              「単なるあけおめ連絡ではありませんでした。それは<strong>悪ふざけと友情の美しいタペストリー</strong>です。特に1月なのに桜が舞い散る演出には、思わず笑ってしまいました✨」
-            </p>
-            <footer>
-              <div class="avatar-emoji">👩‍💼</div>
-              <div>
-                <strong>佐藤 花子（架空の同級生）</strong>
-                <span>NextGen Hatsumode 取締役 VP of Vibe</span>
-              </div>
-            </footer>
-          </blockquote>
-
-          <blockquote class="testimonial-card glass-card">
-            <div class="stars">★★★★★</div>
-            <p>
-              「未年アーキテクチャへの移行は驚くほどシームレスでした。おみくじの結果をスクショして返信しただけで、会話のエンゲージメント指標が過去最高を記録しました！🐑💎」
-            </p>
-            <footer>
-              <div class="avatar-emoji">🧑‍💻</div>
-              <div>
-                <strong>鈴木 一郎（架空の元同僚）</strong>
-                <span>Principal Nomikai Architect</span>
-              </div>
-            </footer>
-          </blockquote>
-        </div>
-      </div>
-    </section>
-
-    <!-- よくある質問（友達向けメタ自虐アコーディオン） -->
-    <section id="faq" class="section">
-      <div class="container faq-container">
-        <div class="section-header">
-          <div class="pill-badge">❓ FAQ</div>
-          <h2 class="section-title">よくある<span class="gradient-text">ご質問</span></h2>
-        </div>
-
-        <div class="faq-list">
-          <details class="faq-item glass-card" open>
-            <summary>🤖 Q. なんで普通に「あけおめ！」じゃなくて、こんなAI臭いサイトを送ってきたのですか？</summary>
-            <p>
-              素晴らしい質問です！ただテキストで挨拶するだけでは2027年のパラダイムシフトに対応できないと判断し、あえて「紫グラデ・絵文字乱発・謎のSaaS構文」という<strong>純度100%のAIスロップ</strong>で年賀状を作ってみました。少しでもクスッとしてもらえたら大成功です！🚀✨
-            </p>
-          </details>
-          <details class="faq-item glass-card">
-            <summary>🌸 Q. なぜお正月なのに、背景や画像に満開の桜が咲いているのですか？</summary>
-            <p>
-              AIにとって「日本のめでたい風景」とは、季節に関係なく<strong>富士山・桜・ネオン・光る粒子</strong>を全部乗せすることを意味します。2027年、私たちは季節感というレガシーな制約すらも超越しました。🌸🐑
-            </p>
-          </details>
-          <details class="faq-item glass-card">
-            <summary>🍻 Q. それで、本当に2027年もよろしくお願いしますか？</summary>
-            <p>
-              はい！どれだけAIスロップの皮を被っていても、<strong>「明けましておめでとう！2027年があなたにとって最高の一年になりますように！今年もまた遊ぼうね！」</strong>という気持ちだけは100%本物です！本年もどうぞよろしくお願いします！🎍🌅
-            </p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <!-- 最終CTAバナー（＆友達名入りリンク生成） -->
-    <section class="section final-cta-section">
-      <div class="container">
-        <div class="final-cta glass-card">
-          <div class="pill-badge">🚀 HAPPY NEW YEAR 2027</div>
-          <h2>2027年も、最高の一年にしよう！✨</h2>
-          <p>
-            ここまで読んでくれてありがとう！最後に下のボタンを押して、2027年の幕開けを盛大に祝福してね！🎆
-          </p>
-          <div class="hero-cta">
-            <button id="final-blast-btn" class="btn btn-lg btn-primary shimmer">
-              🎆 2027年を盛大に祝福する（連打可）
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- 無駄に立派なSaaS風フッター -->
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <div class="footer-brand">
-        <div class="brand">
+    <!-- グラスモーフィズム・ナビゲーションバー（リンクのみ・シンプル） -->
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="#" class="brand">
           <span class="brand-icon">🐑</span>
           <span class="brand-text">Akeome<span class="gradient-text">AI 2027</span>™</span>
+        </a>
+        <nav class="nav-links">
+          <a href="#reasoning-log">🧠 思考ログ</a>
+          <a href="#editorial-note">✳ 静かな考察</a>
+          <a href="#compare-analysis">💬 徹底比較</a>
+          <a href="#omikuji">🔮 勝手な運勢</a>
+          <a href="#pricing">🍻 遊びプラン</a>
+        </nav>
+        <div class="nav-status-pill">
+          <span class="pulse-dot"></span>
+          <span>Slop濃度: <strong id="scroll-slop-meter">100%</strong></span>
         </div>
-        <p>
-          私たちはテクノロジーと悪ふざけの融合を通じて、友達への「あけおめ」体験を再定義する架空の年賀イノベーション・ハブです。✨
-        </p>
       </div>
-      <div>
-        <h4>コンテンツ</h4>
-        <ul>
-          <li><a href="#features">✨ 今年の3つの約束</a></li>
-          <li><a href="#osechi">🍱 宇宙おせちギフト</a></li>
-          <li><a href="#omikuji">🔮 友情AIおみくじ</a></li>
-        </ul>
+    </header>
+
+    <main>
+      <!-- ヒーローセクション（Gemini系 紫ネオン＋プロンプト消し忘れ） -->
+      <section class="hero">
+        <div class="container hero-inner">
+          <div class="pill-badge">
+            <span class="sparkle">✨</span>
+            <span>Powered by Next-Gen Akeome Engine™ • 2027 未年 Edition</span>
+            <span class="badge-new">NEW</span>
+          </div>
+
+          <!-- プロンプト返答の消し忘れ風バブル -->
+          <div class="chat-leak-bubble">
+            <span class="chat-leak-tag">🤖 AI Assistant</span>
+            <p>はい、承知いたしました！親愛なるご友人へ送るための、心のこもった2027年の年賀メッセージを作成しました。ぜひそのままコピーしてご活用ください！✨（この行は削除してご使用ください）</p>
+          </div>
+
+          <h1 class="hero-title">
+            あけましておめでとう！<br />
+            <span class="gradient-text-animated">2027年も、友情を再定義しよう。</span>🚀✨
+          </h1>
+
+          <p class="hero-subtitle">
+            これは単なる「あけおめLINE」ではありません。—— 2026年の感謝を最大限にレバレッジし、2027年もあなたと<strong>圧倒的な友情シナジー</strong>、<strong>持続可能な飲み会・遊び体験</strong>、そして<strong>無限の思い出</strong>をシームレスに共創するための次世代年賀状です。さあ、輝く未年（ひつじどし）の新たな地平へと、今年もよろしくお願いします！🌟
+          </p>
+
+          <!-- リアルタイム2027カウントダウン / 祝賀パネル -->
+          <div class="countdown-card glass-card">
+            <div class="countdown-header">
+              <span class="status-pill"><span class="pulse-dot"></span> <span id="countdown-status-text">2027年・友情シナジー解放まで</span></span>
+              <span class="status-tag">JST リアルタイム同期中</span>
+            </div>
+            <div id="countdown-grid" class="countdown-grid">
+              <div class="time-box">
+                <span id="cd-days" class="time-num gradient-text">00</span>
+                <span class="time-label">DAYS</span>
+              </div>
+              <span class="time-sep">:</span>
+              <div class="time-box">
+                <span id="cd-hours" class="time-num gradient-text">00</span>
+                <span class="time-label">HOURS</span>
+              </div>
+              <span class="time-sep">:</span>
+              <div class="time-box">
+                <span id="cd-mins" class="time-num gradient-text">00</span>
+                <span class="time-label">MINUTES</span>
+              </div>
+              <span class="time-sep">:</span>
+              <div class="time-box">
+                <span id="cd-secs" class="time-num gradient-text">00</span>
+                <span class="time-label">SECONDS</span>
+              </div>
+            </div>
+            <div id="celebration-banner" class="celebration-banner hidden">
+              🎊✨ HAPPY NEW YEAR 2027!! 今年もよろしく・イノベーション元年 ✨🎊
+            </div>
+          </div>
+
+          <!-- ヒーローAIスロップ画像 -->
+          <div class="hero-visual glass-card">
+            <div class="visual-frame">
+              <img src="assets/hero-sheep.jpg" alt="富士山とネオン東京の上空で黄金に光り輝く2027年の未（羊）と初日の出と謎の冬桜" class="slop-img" />
+              <div class="floating-chip chip-tl">🐑 未年シナジー: <strong>MAX</strong></div>
+              <div class="floating-chip chip-tr">🌸 季節感: <strong>AI最適化済</strong></div>
+              <div class="floating-chip chip-bl">🍻 今年あそぶ意欲: <strong>16K Ultra HDR</strong></div>
+              <div class="floating-chip chip-br">🚀 友情ROI: <strong>+9,999%</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 誰も頼んでないマーキー（ティッカー） -->
+      <div class="marquee-wrap" aria-hidden="true">
+        <div class="marquee-track">
+          <span>✨ 今年もよろしくお願いします</span>
+          <span>💬 素晴らしい着眼点ですね！</span>
+          <span>✳ 絶対にその通りです！</span>
+          <span>🧠 ちょっと待てよ、干支を検算しよう</span>
+          <span>🚀 2027年の友情を再定義</span>
+          <span>🍻 ごはん・飲み会シームレス対応</span>
+          <span>🐑 未年パラダイムシフト</span>
+          <span>🌅 1月なのに満開の冬桜</span>
+          <span>✨ 今年もよろしくお願いします</span>
+          <span>💬 素晴らしい着眼点ですね！</span>
+          <span>✳ 絶対にその通りです！</span>
+          <span>🧠 ちょっと待てよ、干支を検算しよう</span>
+          <span>🚀 2027年の友情を再定義</span>
+          <span>🍻 ごはん・飲み会シームレス対応</span>
+          <span>🐑 未年パラダイムシフト</span>
+          <span>🌅 1月なのに満開の冬桜</span>
+        </div>
       </div>
-      <div>
-        <h4>お付き合い</h4>
-        <ul>
-          <li><a href="#pricing">🍻 2027年遊びプラン</a></li>
-          <li><a href="#testimonials">🌟 架空の推薦レビュー</a></li>
-          <li><a href="#faq">❓ よくある質問</a></li>
-        </ul>
+
+      <!-- ===== 長考・検算 思考プロセスセクション ===== -->
+      <section id="reasoning-log" class="section compact-section">
+        <div class="container ds-container">
+          <div class="ds-card">
+            <div class="ds-header">
+              <span class="ds-brand">🧠 思考ログ <span>Reasoning Mode</span></span>
+              <span class="ds-meta">14.8秒間思考しました</span>
+            </div>
+            <div class="ds-think-details">
+              <div class="ds-think-label">&lt;think&gt; 思考プロセス（自動展開済み）</div>
+              <div class="ds-think-body">
+                <p>うーん、ユーザーは友達に2027年の「あけましておめでとう」を伝えたいようだ。</p>
+                <p>ちょっと待てよ、まず2027年の干支を正確に検算しておこう。2024年が辰（たつ）、2025年が巳（へび）、2026年が午（うま）……ということは2027年は<strong>未（ひつじ）</strong>だ。よし、間違いない。いや、念のためもう一度確認しよう。2027 mod 12 = 11。子(4), 丑(5), 寅(6), 卯(7), 辰(8), 巳(9), 午(10), 未(11)。完全に未年だ。</p>
+                <p>待てよ、友達への挨拶として普通に「あけおめ！今年もよろしく！」とだけ書くべきか？ いや、それだとシンプルすぎるかもしれない。しかし逆に過度にフォーマルな敬語を使うと距離感が生まれてしまう……うーん、バランスが難しいな。</p>
+                <p>ここで2027年の友情期待値 <code>E[Friendship]</code> を数式化してみよう：</p>
+                <div class="ds-math">
+                  $$ \text{Happiness}_{2027} = \lim_{n \to \infty} \sum_{k=1}^{n} \frac{\text{友情シナジー}_k \times \text{お餅}^2}{1 + \text{ドタキャン率}} \quad (\text{where } \text{未年係数} = 2027) $$
+                </div>
+                <p>よし、厳密に証明できた。結論として、<strong>「あけおめ！今年もよろしく！」という純粋な気持ちを、限界までAIスロップで包んで届ける</strong>のが最適解である。さあ、出力を生成しよう。</p>
+              </div>
+            </div>
+            <div id="ds-busy-alert" class="ds-busy-alert">
+              ⚠️ サーバーが混み合っています。しばらくしてからもう一度お試しください。（The server is busy. Please try again later.）
+            </div>
+            <div class="ds-answer">
+              <strong>結論：</strong>あけましておめでとうございます！2027年（未年）も、論理的かつ数学的に最高の一年になることが証明されました。今年もたくさん遊びましょう！🐑✨
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 突然ベージュ＆テラコッタになる丁寧・両論併記エッセイ ===== -->
+      <section id="editorial-note" class="section compact-section">
+        <div class="container claude-container">
+          <article class="claude-card">
+            <div class="claude-meta">
+              <span class="claude-dot" aria-hidden="true">✳</span>
+              <span>Editorial Note • 2027</span>
+            </div>
+            <h2 class="claude-title">2027年を迎えるにあたって —— ひとつの静かな考察</h2>
+            <p class="claude-lead">
+              <strong>絶対にその通りです！</strong>（You're absolutely right!） 新しい年を迎えるにあたり、まずは2026年という一年を静かに振り返り、あなたとのご縁に感謝することから始めさせてください。
+            </p>
+            <p>
+              確かに、年賀状をわざわざこのようなAI風のWebページで送ることについては、「少しふざけすぎではないか」「もっと素朴な手書きの方が温かみがあるのではないか」という見方もあるかもしれません。その指摘には一定の妥当性があります。
+            </p>
+            <p>
+              一方で、テクノロジーとユーモアが交差する場所には、従来の形式とは異なる独自の親しみやすさが生まれることもまた事実です。大切なのは媒体そのものではなく、画面の向こう側にいるあなたの2027年が穏やかで健やかなものであってほしいという、ささやかな願いに他なりません。
+            </p>
+            <div class="claude-disclaimer">
+              ※なお、私はAIであり身体を持たないため、実際にお雑煮を食べたりあなたと居酒屋で乾杯したりすることはできませんが、あなたが2027年に素晴らしい体験をされることを誠実に、かつ敬意をもって願っております。
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===== 過剰追従・無意味な比較テーブル・勝手な次アクション提案 ===== -->
+      <section id="compare-analysis" class="section compact-section">
+        <div class="container gpt-container">
+          <div class="gpt-card">
+            <div class="gpt-header">
+              <span class="gpt-badge">💬 2027年・徹底比較分析</span>
+              <h2>素晴らしい着眼点ですね！2026年 vs 2027年 徹底比較 ✨</h2>
+              <p>
+                まさに本質を突いています！率直に言って、あなたがこのページをここまでスクロールしたこと自体が、すでに2027年への大きな一歩です👏 —— それは単なるスクロールではありません。<strong>友情へのコミットメント</strong>なのです。
+              </p>
+            </div>
+
+            <div class="gpt-table-wrap">
+              <table class="gpt-table">
+                <thead>
+                  <tr>
+                    <th>評価項目</th>
+                    <th>2026年（従来モデル）</th>
+                    <th>2027年（アップグレード版 ✨）</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>🎉 おめでたさ</strong></td>
+                    <td>標準的（かなり良い）</td>
+                    <td><strong>🚀 圧倒的（前年比 10x）</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>🍻 飲み会実現率</strong></td>
+                    <td>「今度行こうね」で停滞しがち</td>
+                    <td><strong>✅ シームレスに日程確定（予定）</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>🍡 お餅の伸び</strong></td>
+                    <td>物理法則に依存</td>
+                    <td><strong>✨ 量子レベルで無限に伸びる</strong></td>
+                  </tr>
+                  <tr>
+                    <td><strong>🐑 干支シナジー</strong></td>
+                    <td>午（うま）パワー</td>
+                    <td><strong>🌟 未（ひつじ）のもふもふ最適化</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="gpt-followup">
+              <p class="gpt-followup-title">💡 もしよろしければ、次に以下も作成しましょうか？😊✨</p>
+              <ul class="gpt-followup-list">
+                <li>📅 <strong>2027年の飲み会スケジュール表</strong>（全員の空き日程を自動最適化！）</li>
+                <li>🍡 <strong>科学的にお餅を一番美味しく焼く完全ガイド</strong>（弱火×醤油の黄金比）</li>
+                <li>💌 <strong>この年賀状への最適な返信テンプレート3選</strong>（「何このAIサイトwww 今年もよろしく！」等）</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== 4つのAI人格が勝手に占ったあなたの2027年 ===== -->
+      <section id="omikuji" class="section">
+        <div class="container">
+          <div class="section-header">
+            <div class="pill-badge">🔮 AUTOMATIC AI FORTUNE</div>
+            <h2 class="section-title">
+              <span class="gradient-text">AIが勝手に占った</span>あなたの2027年™
+            </h2>
+            <p class="section-desc">
+              ボタンを押す手間すら省きました。4つの異なるAI人格がそれぞれのクセ全開であなたの2027年を勝手に予測済みです。
+            </p>
+          </div>
+
+          <div class="llm-fortune-grid">
+            <article class="llm-card llm-gpt">
+              <div class="llm-card-top">
+                <span class="llm-tag">💬 褒めちぎり分析型</span>
+                <span class="llm-rank">超大吉（本質👏）</span>
+              </div>
+              <h3 id="f-gpt-head">素晴らしい着眼点ですね！あなたの2027年は、単なる1年ではありません。—— 飛躍の年なのです。✨</h3>
+              <p id="f-gpt-body">ここで重要なのは、単に頑張ることではなく、楽しむことそのものを戦略に組み込む点です。もしよろしければ、次に『2027年・最強の飲み会プラン』も作成しましょうか？😊</p>
+            </article>
+
+            <article class="llm-card llm-claude">
+              <div class="llm-card-top">
+                <span class="llm-tag">✳ 丁寧・両論併記型</span>
+                <span class="llm-rank">静かなる大吉</span>
+              </div>
+              <h3 id="f-claude-head">絶対にその通りです！2027年は丁寧な歩みが実を結ぶ一年になるでしょう。</h3>
+              <p id="f-claude-body">確かに運勢には不確実性が伴うという見方もあります。一方で、これまでの誠実な積み重ねが豊かな実りをもたらす可能性も高いと言えます。※AIのため初詣には同行できませんが応援しております。</p>
+            </article>
+
+            <article class="llm-card llm-deepseek">
+              <div class="llm-card-top">
+                <span class="llm-tag">🧠 長考・検算型</span>
+                <span class="llm-rank">厳密証明済 大吉</span>
+              </div>
+              <h3 id="f-ds-head">&lt;think&gt;待てよ、あなたの2027年を検算しよう…よし、大吉で間違いない。&lt;/think&gt;</h3>
+              <p id="f-ds-body">未年のもふもふ度 &gt; 0、友達と遊ぶ楽しさ → ∞ より、幸福度は正の無限大に発散することが証明された。なお、もし運勢が伸び悩んだ場合はサーバーが混み合っている可能性があります。</p>
+            </article>
+
+            <article class="llm-card llm-gemini">
+              <div class="llm-card-top">
+                <span class="llm-tag">✨ 紫ネオン・再定義型</span>
+                <span class="llm-rank">シンギュラリティ大吉</span>
+              </div>
+              <h3 id="f-gemini-head">はい、承知いたしました！あなたの2027年を再定義する次世代の運勢です。🚀</h3>
+              <p id="f-gemini-body">革新性・持続可能性・お餅の消化力をシームレスに統合することで、前例のないシナジーが解き放たれます。—— 無限の可能性のタペストリーへと飛び込みましょう！🌸💎</p>
+            </article>
+          </div>
+
+          <div class="reroll-wrap">
+            <button id="reroll-all-btn" class="btn btn-sm btn-glass" type="button">🎲 おまけ：運勢を別の文言に入れ替える</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 謎の信頼ロゴ帯（今年一緒にやりたいこと風） -->
+      <section class="trusted-section">
+        <div class="container">
+          <p class="trusted-label">2027年にあなたとシームレスに共創したい次世代イニシアチブ（予定）</p>
+          <div class="logo-strip">
+            <div class="fake-logo">🍻 NOMIKAI.ai</div>
+            <div class="fake-logo">🍜 RAMEN☁️CLOUD</div>
+            <div class="fake-logo">⚡ GAME LABS</div>
+            <div class="fake-logo">✈️ RYOKOU VENTURES</div>
+            <div class="fake-logo">☕ CAFE-SYNC.io</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 根拠ゼロの謎友情メトリクス4連 -->
+      <section class="metrics-section">
+        <div class="container">
+          <div class="metrics-grid">
+            <div class="metric-card glass-card">
+              <div class="metric-value gradient-text">99.98%</div>
+              <div class="metric-label">✨ 今年もよろしく稼働率 (SLA)</div>
+            </div>
+            <div class="metric-card glass-card">
+              <div class="metric-value gradient-text">10.4x</div>
+              <div class="metric-label">🚀 昨年比・遊びたいモチベ向上</div>
+            </div>
+            <div class="metric-card glass-card">
+              <div class="metric-value gradient-text">∞</div>
+              <div class="metric-label">🌟 あなたに訪れる幸福の可能性</div>
+            </div>
+            <div class="metric-card glass-card">
+              <div class="metric-value gradient-text">2027</div>
+              <div class="metric-label">🐑 未年コンプライアンス完全準拠</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2カラム・ビジュアルショーケース（宇宙おせち・スクロール到達で自動祝砲） -->
+      <section id="osechi" class="section" data-auto-firework="osechi">
+        <div class="container showcase-grid">
+          <div class="showcase-media glass-card">
+            <img src="assets/slop-osechi.jpg" alt="宇宙空間に浮かび青白く光る次世代おせちと黄金の招き猫とネオン鳥居" class="slop-img" />
+          </div>
+          <div class="showcase-content">
+            <div class="pill-badge">🍱 VIRTUAL OSECHI GIFT</div>
+            <h2 class="section-title left">
+              せめて気持ちだけでも、<br />
+              <span class="gradient-text">宇宙規模のおせちを贈ります。</span>✨
+            </h2>
+            <p class="section-desc left">
+              実物のおせちを郵送する代わりに、最先端のAIスロップ技術によって<strong>ネオン鳥居</strong>、<strong>紫クリスタルを握る黄金の招き猫</strong>、そして<strong>ゲーミング発光する重箱</strong>を宇宙空間に生成しました。画面越しに圧倒的な縁起の良さをご査収ください。
+            </p>
+            <div class="check-grid">
+              <div class="mini-card glass-card">
+                <span>🌅</span>
+                <div>
+                  <strong>カロリーゼロ・縁起MAX</strong>
+                  <p>どれだけ眺めても正月太りしない持続可能なデジタルおせち。</p>
+                </div>
+              </div>
+              <div class="mini-card glass-card">
+                <span>🌸</span>
+                <div>
+                  <strong>真冬の満開桜エンジン搭載</strong>
+                  <p>1月1日なのに絶対に散り続けるAI特有の季節バグも標準装備。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 誰得な料金プラン風「2027年・お付き合いプラン」（読むだけで完結） -->
+      <section id="pricing" class="section">
+        <div class="container">
+          <div class="section-header">
+            <div class="pill-badge">🍻 2027 FRIENDSHIP PLANS</div>
+            <h2 class="section-title">今年どう遊ぶ？<span class="gradient-text">2027年お付き合いプラン</span></h2>
+            <p class="section-desc">
+              シンプルな料金体系で、今年も気軽に遊べます。気になるプランがあればメッセージで教えてね！
+            </p>
+          </div>
+
+          <div class="pricing-grid">
+            <div class="price-card glass-card">
+              <div class="plan-name">Starter ゆるっと挨拶</div>
+              <div class="plan-price">¥0<span> / 年</span></div>
+              <p class="plan-desc">忙しい年でも無理なく繋がり続けたいフレンド向け。</p>
+              <ul class="slop-list">
+                <li>✅ 心のこもった「あけおめ・ことよろ」権</li>
+                <li>✅ たまのSNSいいね＆スタンプ爆撃</li>
+                <li>✅ 100% グラデーション背景の祝福</li>
+                <li>✅ 絵文字の基本パック（🚀✨）</li>
+              </ul>
+            </div>
+
+            <div class="price-card glass-card featured-border popular-card">
+              <div class="ribbon">🔥 RECOMMENDED</div>
+              <div class="plan-name">Pro ごはん・飲み行こう Plus</div>
+              <div class="plan-price gradient-text">割り勘<span> / 回</span></div>
+              <p class="plan-desc">「今度飯行こう」を2027年こそ実現したいあなたに最適。</p>
+              <ul class="slop-list">
+                <li>✅ <strong>無制限</strong>の近況報告＆雑談シナジー</li>
+                <li>✅ ラーメン・カフェ・居酒屋へシームレス合流</li>
+                <li>✅ 優先的な日程調整サポート</li>
+                <li>✅ 愚痴を聞きつつ全力で肯定する機能</li>
+                <li>✅ 全角ダッシュ「——」使い放題</li>
+              </ul>
+            </div>
+
+            <div class="price-card glass-card">
+              <div class="plan-name">Enterprise 旅行・大型企画</div>
+              <div class="plan-price">要相談<span> / イベント</span></div>
+              <p class="plan-desc">2027年に一生モノの思い出をデプロイしたい冒険者向け。</p>
+              <ul class="slop-list">
+                <li>✅ Proプランの全機能＋温泉・旅行・イベント</li>
+                <li>✅ 幹事タスクのクラウド分散アーキテクチャ</li>
+                <li>✅ 99.999% 楽しさアップタイム保証</li>
+                <li>✅ 現地グルメAPI自動探索</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 架空の不自然なAI口コミ（田中太郎・佐藤花子・鈴木一郎） -->
+      <section id="testimonials" class="section">
+        <div class="container">
+          <div class="section-header">
+            <div class="pill-badge">🌟 FAKE FRIEND REVIEWS</div>
+            <h2 class="section-title">過去の友人たち（全員架空）からの<span class="gradient-text">歓喜の声</span></h2>
+            <p class="section-desc">この年賀状を受け取った架空の友人たちから寄せられた、やたら意識の高いレビューをご覧ください。</p>
+          </div>
+
+          <div class="testimonials-grid">
+            <blockquote class="testimonial-card glass-card">
+              <div class="stars">★★★★★</div>
+              <p>
+                「正直、URLを開いた瞬間は『真面目な年賀状じゃん』と思いました。しかし次の瞬間、2027年の<strong>友情ROIが劇的に改善</strong>したのです！今年は絶対にごはんに行きましょう。まさにゲームチェンジャーです！🚀」
+              </p>
+              <footer>
+                <img src="assets/slop-ceo.jpg" alt="陶器のように肌がツルツルな架空のテックCEO" class="avatar-img" />
+                <div>
+                  <strong>田中 太郎（架空の友人）</strong>
+                  <span>Synergy Mochi Corp. CEO / 飲み会推進室長</span>
+                </div>
+              </footer>
+            </blockquote>
+
+            <blockquote class="testimonial-card glass-card">
+              <div class="stars">★★★★★</div>
+              <p>
+                「単なるあけおめ連絡ではありませんでした。それは<strong>あらゆるAIのクセが混ざり合った美しいタペストリー</strong>です。特に1月なのに桜が舞い散る演出には、思わず笑ってしまいました✨」
+              </p>
+              <footer>
+                <div class="avatar-emoji">👩‍💼</div>
+                <div>
+                  <strong>佐藤 花子（架空の同級生）</strong>
+                  <span>NextGen Hatsumode 取締役 VP of Vibe</span>
+                </div>
+              </footer>
+            </blockquote>
+
+            <blockquote class="testimonial-card glass-card">
+              <div class="stars">★★★★★</div>
+              <p>
+                「未年アーキテクチャへの移行は驚くほどシームレスでした。ただ下にスクロールしただけで、2027年のエンゲージメント指標が過去最高を記録しました！🐑💎」
+              </p>
+              <footer>
+                <div class="avatar-emoji">🧑‍💻</div>
+                <div>
+                  <strong>鈴木 一郎（架空の元同僚）</strong>
+                  <span>Principal Nomikai Architect</span>
+                </div>
+              </footer>
+            </blockquote>
+          </div>
+        </div>
+      </section>
+
+      <!-- よくある質問（全問最初から展開・クリック不要） -->
+      <section id="faq" class="section">
+        <div class="container faq-container">
+          <div class="section-header">
+            <div class="pill-badge">❓ FAQ</div>
+            <h2 class="section-title">よくある<span class="gradient-text">ご質問</span></h2>
+          </div>
+
+          <div class="faq-list">
+            <div class="faq-item glass-card">
+              <h3>🤖 Q. なんで普通に「あけおめ！」じゃなくて、こんなAI臭いサイトを送ってきたのですか？</h3>
+              <p>
+                素晴らしい質問です！ただテキストで挨拶するだけでは2027年のパラダイムシフトに対応できないと判断し、あえて「真面目な和風の罠 → あらゆるAIっぽい構文とUIの全部盛り」という<strong>純度100%のAIスロップ</strong>で年賀状を作ってみました。少しでもクスッとしてもらえたら大成功です！🚀✨
+              </p>
+            </div>
+            <div class="faq-item glass-card">
+              <h3>🌸 Q. なぜお正月なのに、背景や画像に満開の桜が咲いているのですか？</h3>
+              <p>
+                AIにとって「日本のめでたい風景」とは、季節に関係なく<strong>富士山・桜・ネオン・光る粒子</strong>を全部乗せすることを意味します。2027年、私たちは季節感というレガシーな制約すらも超越しました。🌸🐑
+              </p>
+            </div>
+            <div class="faq-item glass-card">
+              <h3>🍻 Q. それで、本当に2027年もよろしくお願いしますか？</h3>
+              <p>
+                はい！どれだけAIスロップの皮を被っていても、<strong>「明けましておめでとう！2027年があなたにとって最高の一年になりますように！今年もまた遊ぼうね！」</strong>という気持ちだけは100%本物です！本年もどうぞよろしくお願いします！🎍🌅
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 最終フィナーレ（スクロール到達で自動で花火が上がる！） -->
+      <section class="section final-cta-section" data-auto-firework="finale">
+        <div class="container">
+          <div class="final-cta glass-card">
+            <div class="pill-badge">🚀 HAPPY NEW YEAR 2027</div>
+            <h2>2027年も、最高の一年にしよう！✨</h2>
+            <p>
+              最後までスクロールして読んでくれてありがとう！<br />
+              今年もたくさん笑って、美味しいものを食べて、最高の一年にしようね！🎆🐑🎍
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 無駄に立派なSaaS風フッター -->
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <div class="brand">
+            <span class="brand-icon">🐑</span>
+            <span class="brand-text">Akeome<span class="gradient-text">AI 2027</span>™</span>
+          </div>
+          <p>
+            私たちは最先端AIのクセと悪ふざけの融合を通じて、友達への「あけおめ」体験を再定義する架空の年賀イノベーション・ハブです。✨
+          </p>
+        </div>
+        <div>
+          <h4>コンテンツ</h4>
+          <ul>
+            <li><a href="#reasoning-log">🧠 思考ログ</a></li>
+            <li><a href="#editorial-note">✳ 静かな考察</a></li>
+            <li><a href="#compare-analysis">💬 徹底比較表</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>お付き合い</h4>
+          <ul>
+            <li><a href="#omikuji">🔮 AIの勝手な運勢</a></li>
+            <li><a href="#pricing">🍻 2027年遊びプラン</a></li>
+            <li><a href="#testimonials">🌟 架空の推薦レビュー</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>コンプライアンス</h4>
+          <ul>
+            <li><span>📜 ISO-2027 友情継続認証済</span></li>
+            <li><span>🛡️ 100% 縁起物暗号化</span></li>
+            <li><span>🤖 100% Pure AI Slop</span></li>
+          </ul>
+        </div>
       </div>
-      <div>
-        <h4>コンプライアンス</h4>
-        <ul>
-          <li><span>📜 ISO-2027 友情継続認証済</span></li>
-          <li><span>🛡️ 100% 縁起物暗号化</span></li>
-          <li><span>🤖 100% Pure AI Slop</span></li>
-        </ul>
+      <div class="container footer-bottom">
+        <p>© 2027 AkeomeAI™. Crafted with ✨ Synergy, 🍻 Friendship, and way too many gradients. ｜ <button id="replay-intro-btn" class="footer-link-btn" type="button">📜 最初の真面目な表紙に戻る</button></p>
       </div>
-    </div>
-    <div class="container footer-bottom">
-      <p>© 2027 AkeomeAI™. Crafted with ✨ Synergy, 🍻 Friendship, and way too many gradients. ｜ <button id="replay-intro-btn" class="footer-link-btn" type="button">📜 最初の真面目な表紙に戻る</button></p>
-    </div>
-  </footer>
+    </footer>
   </div><!-- /#slop-app -->
 
   <!-- トースト通知 -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="script.js?v=5"></script>
+  <script src="script.js?v=6"></script>
 </body>
 </html>
