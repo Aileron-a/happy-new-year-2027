@@ -3,19 +3,67 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>✨ 2027年 あけましておめでとうございます！ 🚀 | 親愛なる友人へ贈る次世代年賀状™</title>
-  <meta name="description" content="単なる「あけおめ」メッセージではありません。2027年もあなたと圧倒的な友情シナジーを共創するための、過剰にAIスロップな年賀ページです。" />
-  <meta property="og:title" content="✨ 2027年 あけましておめでとう！ 🚀 | 次世代・友情シナジー年賀状™" />
-  <meta property="og:description" content="単なるあけおめLINEではありません。2027年もよろしくね！を過剰なAIスロップでお届けします。" />
+  <title>謹賀新年 2027｜新年のご挨拶</title>
+  <meta name="description" content="旧年中は大変お世話になりました。二〇二七年のご挨拶をお届けいたします。" />
+  <meta property="og:title" content="謹賀新年 2027｜新年のご挨拶" />
+  <meta property="og:description" content="旧年中は大変お世話になりました。本年も変わらぬお付き合いのほど、よろしくお願い申し上げます。" />
   <meta property="og:type" content="website" />
-  <meta property="og:image" content="https://aileron-a.github.io/happy-new-year-2027/assets/hero-sheep.jpg" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐑</text></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎍</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=2" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Noto+Sans+JP:wght@400;500;700;900&family=Shippori+Mincho:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css?v=3" />
 </head>
-<body>
+<body class="intro-active">
+  <!-- ===== 第1幕：一見ごく上品で真面目な和風デジタル年賀状 ===== -->
+  <div id="wafu-intro" class="wafu-intro" aria-modal="true" role="dialog" aria-label="新年のご挨拶">
+    <div class="wafu-card">
+      <div class="wafu-border-inner">
+        <div class="wafu-top-meta">
+          <span class="wafu-year-en">NEW YEAR'S GREETING 2027</span>
+          <span class="wafu-hanko" aria-label="丁未">丁<br />未</span>
+        </div>
+
+        <p id="wafu-recipient" class="wafu-recipient hidden"></p>
+
+        <div class="wafu-title-wrap">
+          <h1 class="wafu-title">謹賀新年</h1>
+          <p class="wafu-subtitle">二〇二七年　元旦</p>
+        </div>
+
+        <div class="wafu-divider" aria-hidden="true"><span></span></div>
+
+        <p class="wafu-message">
+          旧年中は大変お世話になりました。<br />
+          皆さまのご健康とご多幸を心よりお祈り申し上げます。<br />
+          本年も変わらぬお付き合いのほど、<br class="sp-br" />よろしくお願い申し上げます。
+        </p>
+
+        <div class="wafu-actions">
+          <button id="open-nengajo-btn" class="wafu-btn" type="button">
+            <span>年賀状を開く</span>
+            <span class="wafu-arrow" aria-hidden="true">→</span>
+          </button>
+          <p class="wafu-note">※タップすると今年のメッセージが開きます</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 転換演出：レガシー年賀状を強制AIスロップ化するオーバーレイ ===== -->
+  <div id="slop-transition" class="slop-transition hidden" aria-hidden="true">
+    <div class="transition-box">
+      <div class="trans-badge">⚠️ LEGACY GREETING DETECTED</div>
+      <p id="trans-status" class="trans-status">従来の地味な年賀状を検出しました…</p>
+      <div class="trans-bar">
+        <div id="trans-fill" class="trans-fill"></div>
+      </div>
+      <p id="trans-sub" class="trans-sub">AIスロップ最適化エンジンを起動中 (Synergy v2027)...</p>
+    </div>
+  </div>
+
+  <!-- ===== 第2幕：純度100%のAIスロップ本編 ===== -->
+  <div id="slop-app" class="slop-app">
   <!-- 背景の過剰なグラデーションオーブ＆グリッド＆パーティクルCanvas -->
   <div class="bg-effects" aria-hidden="true">
     <div class="grid-overlay"></div>
@@ -551,13 +599,14 @@
       </div>
     </div>
     <div class="container footer-bottom">
-      <p>© 2027 AkeomeAI™. Crafted with ✨ Synergy, 🍻 Friendship, and way too many gradients.</p>
+      <p>© 2027 AkeomeAI™. Crafted with ✨ Synergy, 🍻 Friendship, and way too many gradients. ｜ <button id="replay-intro-btn" class="footer-link-btn" type="button">📜 最初の真面目な表紙に戻る</button></p>
     </div>
   </footer>
+  </div><!-- /#slop-app -->
 
   <!-- トースト通知 -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>

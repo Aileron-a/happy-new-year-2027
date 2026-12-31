@@ -5,15 +5,88 @@
   const bannerRecipient = document.getElementById("banner-recipient");
   const recipientGreeting = document.getElementById("recipient-greeting");
   const userNameInputEl = document.getElementById("user-name");
+  const wafuRecipient = document.getElementById("wafu-recipient");
 
   if (recipientName) {
     bannerRecipient.textContent = `${recipientName}へ`;
     recipientGreeting.textContent = `💌 ${recipientName} 専用の 2027年年賀状が届きました！`;
     recipientGreeting.classList.remove("hidden");
+    if (wafuRecipient) {
+      wafuRecipient.textContent = `${recipientName} 様`;
+      wafuRecipient.classList.remove("hidden");
+    }
     if (userNameInputEl && !userNameInputEl.value) {
       userNameInputEl.value = recipientName;
     }
-    document.title = `✨ ${recipientName}へ！2027年 あけましておめでとう 🚀 | AkeomeAI 2027™`;
+    document.title = `謹賀新年 2027｜${recipientName}様へのご挨拶`;
+  }
+
+  // ===== 0.5. 第1幕（上品な和風年賀状）→ 第2幕（AIスロップ）転換制御 =====
+  const wafuIntro = document.getElementById("wafu-intro");
+  const openNengajoBtn = document.getElementById("open-nengajo-btn");
+  const slopTransition = document.getElementById("slop-transition");
+  const transStatus = document.getElementById("trans-status");
+  const transFill = document.getElementById("trans-fill");
+  const transSub = document.getElementById("trans-sub");
+  const replayIntroBtn = document.getElementById("replay-intro-btn");
+  let isSlopRevealed = false;
+
+  function revealSlopExperience() {
+    if (isSlopRevealed) return;
+    isSlopRevealed = true;
+
+    // 1. 和風カードが一瞬グリッチする
+    wafuIntro.classList.add("glitching");
+
+    setTimeout(() => {
+      slopTransition.classList.remove("hidden");
+      transFill.style.width = "35%";
+      transStatus.textContent = "⚠️ 従来の地味な和風挨拶を検出しました…";
+      transSub.textContent = "紫グラデーション・絵文字・冬桜を強制注入中...";
+    }, 320);
+
+    setTimeout(() => {
+      transFill.style.width = "82%";
+      transStatus.textContent = "🚀 AIスロップ最適化を適用中 (10x Synergy)...";
+      transSub.textContent = "未年の黄金羊と宇宙おせちをデプロイ中...";
+    }, 760);
+
+    setTimeout(() => {
+      transFill.style.width = "100%";
+      transStatus.textContent = "✨ アップグレード完了！2027年を再定義します！";
+    }, 1150);
+
+    setTimeout(() => {
+      wafuIntro.classList.remove("glitching");
+      wafuIntro.classList.add("hidden");
+      slopTransition.classList.add("hidden");
+      document.body.classList.remove("intro-active");
+      window.scrollTo({ top: 0, behavior: "instant" });
+
+      document.title = recipientName
+        ? `✨ ${recipientName}へ！2027年 あけましておめでとう 🚀 | AkeomeAI 2027™`
+        : "✨ 2027年 あけましておめでとう！ 🚀 | AkeomeAI 2027™";
+
+      launchFireworksSalvo();
+      showToast("🚀 真面目な年賀状を 2027年最新AIスロップ へ自動変換しました！✨");
+    }, 1480);
+  }
+
+  if (openNengajoBtn) {
+    openNengajoBtn.addEventListener("click", revealSlopExperience);
+  }
+
+  if (replayIntroBtn) {
+    replayIntroBtn.addEventListener("click", () => {
+      isSlopRevealed = false;
+      transFill.style.width = "0%";
+      wafuIntro.classList.remove("hidden", "glitching");
+      document.body.classList.add("intro-active");
+      document.title = recipientName
+        ? `謹賀新年 2027｜${recipientName}様へのご挨拶`
+        : "謹賀新年 2027｜新年のご挨拶";
+      window.scrollTo({ top: 0, behavior: "instant" });
+    });
   }
 
   // 名前入りURLコピー機能
@@ -168,8 +241,7 @@
   }
   animateCanvas();
 
-  // 初回アクセス時の軽いお祝いバースト
-  setTimeout(() => spawnBurst(W * 0.5, H * 0.28, 36, true), 500);
+  // 初回アクセス時は第1幕（和風画面）が閉じた後に祝砲を鳴らすため、自動バーストは無効化
 
   // ===== 2. トースト通知 =====
   const toastEl = document.getElementById("toast");
@@ -207,7 +279,7 @@
       cdSecs.textContent = "00";
       statusText.textContent = "🎉 2027年（未年）正式ローンチ完了！";
       celebrationBanner.classList.remove("hidden");
-      if (!hasCelebratedNewYear) {
+      if (!hasCelebratedNewYear && isSlopRevealed) {
         hasCelebratedNewYear = true;
         launchFireworksSalvo();
         showToast("🎊 明けましておめでとうございます！2027年が開幕しました！🚀✨");
@@ -451,8 +523,9 @@
     });
   });
 
-  // 画面クリックでもさりげなく少しキラキラが出る（ボタン以外）
+  // 画面クリックでもさりげなく少しキラキラが出る（ボタン以外・第2幕以降のみ）
   document.addEventListener("click", (e) => {
+    if (!isSlopRevealed) return;
     if (e.target.closest("button, a, input, select, summary")) return;
     spawnBurst(e.clientX, e.clientY, 10, true);
   });
