@@ -294,6 +294,8 @@ body {
   color: #fff;
   font-weight: 900;
   font-size: 1.2rem;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .brand-icon {
@@ -303,14 +305,15 @@ body {
 
 .nav-links {
   display: flex;
-  gap: 20px;
+  gap: 18px;
 }
 
 .nav-links a {
   color: #cbd5e1;
   text-decoration: none;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 600;
+  white-space: nowrap;
   transition: color 0.2s;
 }
 
@@ -322,6 +325,11 @@ body {
   display: flex;
   align-items: center;
   gap: 10px;
+  flex-shrink: 0;
+}
+
+.nav-actions .btn {
+  white-space: nowrap;
 }
 
 /* ===== ボタン ===== */
@@ -432,6 +440,18 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
+}
+
+.recipient-greeting {
+  margin-top: 18px;
+  padding: 6px 18px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(245, 158, 11, 0.25), rgba(236, 72, 153, 0.25));
+  border: 1px solid rgba(250, 204, 21, 0.65);
+  color: #fef08a;
+  font-weight: 900;
+  font-size: 1.05rem;
+  box-shadow: 0 0 24px rgba(245, 158, 11, 0.3);
 }
 
 .hero-title {
@@ -788,10 +808,14 @@ body {
 
 .gen-controls {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  grid-template-columns: minmax(180px, 1fr) minmax(240px, 1.35fr) auto;
   gap: 16px;
   align-items: end;
   margin-bottom: 26px;
+}
+
+.gen-controls .btn {
+  white-space: nowrap;
 }
 
 .input-group {
@@ -1074,6 +1098,40 @@ body {
   margin: 0 auto 28px;
 }
 
+.personalize-bar {
+  margin-top: 14px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+
+.personalize-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #cbd5e1;
+}
+
+.personalize-bar input {
+  background: rgba(6, 6, 22, 0.78);
+  border: 1px solid rgba(192, 132, 252, 0.45);
+  border-radius: 999px;
+  color: #fff;
+  padding: 8px 16px;
+  font-size: 0.88rem;
+  font-family: inherit;
+  outline: none;
+  width: 210px;
+}
+
+.personalize-bar input:focus {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22);
+}
+
 /* ===== フッター ===== */
 .site-footer {
   border-top: 1px solid rgba(255, 255, 255, 0.1);
@@ -1184,9 +1242,15 @@ body.slop-999 .glass-card {
 }
 
 /* ===== レスポンシブ ===== */
-@media (max-width: 900px) {
+@media (max-width: 1080px) {
   .nav-links {
     display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .gen-controls {
+    grid-template-columns: 1fr;
   }
   .footer-grid {
     grid-template-columns: 1fr 1fr;

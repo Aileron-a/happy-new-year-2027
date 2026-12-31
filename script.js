@@ -1,4 +1,42 @@
 (() => {
+  // ===== 0. ?to=友達名 パーソナライズ対応 =====
+  const urlParams = new URLSearchParams(window.location.search);
+  const recipientName = (urlParams.get("to") || "").trim().slice(0, 24);
+  const bannerRecipient = document.getElementById("banner-recipient");
+  const recipientGreeting = document.getElementById("recipient-greeting");
+  const userNameInputEl = document.getElementById("user-name");
+
+  if (recipientName) {
+    bannerRecipient.textContent = `${recipientName}へ`;
+    recipientGreeting.textContent = `💌 ${recipientName} 専用の 2027年年賀状が届きました！`;
+    recipientGreeting.classList.remove("hidden");
+    if (userNameInputEl && !userNameInputEl.value) {
+      userNameInputEl.value = recipientName;
+    }
+    document.title = `✨ ${recipientName}へ！2027年 あけましておめでとう 🚀 | AkeomeAI 2027™`;
+  }
+
+  // 名前入りURLコピー機能
+  const shareToInput = document.getElementById("share-to-input");
+  const copyShareUrlBtn = document.getElementById("copy-share-url-btn");
+  if (copyShareUrlBtn) {
+    copyShareUrlBtn.addEventListener("click", async () => {
+      const target = (shareToInput?.value || "").trim();
+      const baseUrl = `${window.location.origin}${window.location.pathname}`;
+      const finalUrl = target ? `${baseUrl}?to=${encodeURIComponent(target)}` : baseUrl;
+      try {
+        await navigator.clipboard.writeText(finalUrl);
+        showToast(
+          target
+            ? `🔗 「${target}」専用のAIスロップ年賀URLをコピーしました！🚀`
+            : "🔗 年賀ページURLをコピーしました！✨"
+        );
+      } catch {
+        showToast("⚠️ URLのコピーに失敗しました");
+      }
+    });
+  }
+
   // ===== 1. パーティクル・紙吹雪・絵文字スロップCanvas =====
   const canvas = document.getElementById("slop-canvas");
   const ctx = canvas.getContext("2d");
@@ -403,13 +441,13 @@
     }
   });
 
-  // ===== 6. ジョーク料金プランボタン =====
+  // ===== 6. ジョークお付き合いプランボタン =====
   document.querySelectorAll(".plan-select-btn").forEach((btn) => {
     btn.addEventListener("click", (e) => {
       const plan = e.currentTarget.dataset.plan;
       const rect = e.currentTarget.getBoundingClientRect();
       spawnBurst(rect.left + rect.width / 2, rect.top, 45, true);
-      showToast(`💎 「${plan}」を心の契約でアクティベートしました！（料金は¥0です）🚀`);
+      showToast(`🍻 「${plan}」を選択しました！ぜひスクショか返信で教えてね！🚀`);
     });
   });
 
